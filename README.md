@@ -11,6 +11,7 @@ Website ini memuat file per bagian, jadi harus dibuka lewat server:
 ## Struktur
 - `index.html` — kerangka halaman dan menu atas.
 - `sections/` — isi tiap bagian website, berurutan (16 file). Edit teks dan tata letak di sini.
+- `sections-m/` — versi HP (dipakai otomatis kalau lebar layar di bawah 900px). Versi laptop tidak terpengaruh.
 - `screens/` — isi tiap tampilan HP (26 file). Dimuat hanya saat HP-nya hampir terlihat di layar, lalu dilepas lagi saat sudah jauh, supaya hemat memori.
 - `js/sections.js` — urutan bagian. Ubah urutan atau hapus bagian di sini.
 - `js/app.js` — logika interaksi (tab, mode gelap, efek kamera, profil, HP "Coba").

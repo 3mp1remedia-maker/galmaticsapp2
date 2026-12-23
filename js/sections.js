@@ -17,3 +17,23 @@ window.GX_SECTIONS = [
   "sections/15-coba.html",
   "sections/16-penutup.html"
 ];
+// versi HP (layar di bawah 900px)
+window.GX_SECTIONS_MOBILE = [
+  "sections-m/00-menu.html",
+  "sections-m/01-pembuka.html",
+  "sections-m/02-memperkenalkan.html",
+  "sections-m/03-tiga-hp.html",
+  "sections-m/04-social-discovery.html",
+  "sections-m/05-sorotan.html",
+  "sections-m/06-profil-bersama.html",
+  "sections-m/07-kustomisasi.html",
+  "sections-m/08-streak.html",
+  "sections-m/09-dipamerkan.html",
+  "sections-m/10-bisnis.html",
+  "sections-m/11-galeri.html",
+  "sections-m/12-tampilan.html",
+  "sections-m/13-tepi-layar.html",
+  "sections-m/14-kamera.html",
+  "sections-m/15-coba.html",
+  "sections-m/16-penutup.html"
+];

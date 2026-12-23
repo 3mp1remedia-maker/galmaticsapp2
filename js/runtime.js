@@ -93,7 +93,19 @@
   async function start(Component, stage, designWidth) {
     const comp = new Component({});
     const holder = stage.querySelector('#gx-sections');
-    const htmls = await Promise.all((window.GX_SECTIONS || []).map((u) => fetch(u).then((r) => r.text())));
+    // phones and narrow screens get their own layout; laptops keep the 2560 design unchanged
+    const mobile = window.innerWidth < 900 && Array.isArray(window.GX_SECTIONS_MOBILE);
+    const list = mobile ? window.GX_SECTIONS_MOBILE : (window.GX_SECTIONS || []);
+    const htmls = await Promise.all(list.map((u) => fetch(u).then((r) => r.text())));
+    if (mobile) {
+      designWidth = 430;
+      const dn = stage.querySelector('.gx-navd'); if (dn) dn.remove();
+      document.documentElement.classList.add('gx-m');
+      const crossed = () => { if (window.innerWidth >= 900) location.reload(); };
+      window.addEventListener('resize', crossed);
+    } else {
+      window.addEventListener('resize', () => { if (window.innerWidth < 900 && window.GX_SECTIONS_MOBILE) location.reload(); });
+    }
     holder.outerHTML = htmls.join('\n');
     const root = stage.firstElementChild;
     const main = stage.querySelector('main');
