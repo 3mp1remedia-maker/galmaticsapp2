@@ -49,3 +49,6 @@ button{font-family:inherit}
 .gx-swap{animation:gx-swap .42s cubic-bezier(.2,.8,.2,1) both}
 .gx-stamp{animation:gx-stamp .5s cubic-bezier(.2,.9,.25,1.1) both;transform-origin:50% 0}
 @media (prefers-reduced-motion:reduce){.gx-page *,.gx-page>*{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+
+.gx-vid.on .gx-vplay{opacity:0;transform:scale(.8)}.gx-vid:not(.on):hover .gx-vplay{transform:scale(1.08)}

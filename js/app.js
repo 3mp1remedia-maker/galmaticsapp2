@@ -114,6 +114,13 @@ class Component extends DCLogic {
         o[n + 'pick' + i] = () => this.setState({ [n + 'sel']: i });
       }
     });
+    o.vidTap = (e) => {
+      const card = e.currentTarget, v = card.querySelector('video');
+      if (!v) return;
+      document.querySelectorAll('.gx-vid').forEach((c) => { const x = c.querySelector('video'); if (c !== card && x && !x.paused) { x.pause(); } if (c !== card) c.classList.remove('on'); });
+      if (v.paused) { v.muted = false; const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play(); }); card.classList.add('on'); }
+      else { v.pause(); card.classList.remove('on'); }
+    };
     return o;
   }
 }

@@ -18,3 +18,4 @@ Website ini memuat file per bagian, jadi harus dibuka lewat server:
 - `js/runtime.js` — mesin kecil yang memuat bagian, memuat HP saat dibutuhkan, dan mengisi data.
 - `css/style.css` — animasi dan efek.
 - `assets/img/` — semua foto.
+- `assets/video/` — 6 video contoh konten Media Empire.
