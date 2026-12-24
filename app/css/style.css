@@ -1,0 +1,52 @@
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.gx-hl::-webkit-scrollbar,.gx-scroll::-webkit-scrollbar{display:none}
+.gx-grain{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDAuNSAwIDAgMCAwIDAuNSAwIDAgMCAwIDAuNSAwIDAgMCAwLjkgMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==)}
+.gx-zoom{position:relative;transform-origin:50% 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s ease;cursor:default}
+.gx-zoom.gx-zc{transform-origin:50% 50%}
+.gx-zoom::before{content:'';position:absolute;inset:-14px -20px;border-radius:18px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,0.16),0 2px 8px rgba(0,0,0,0.06);opacity:0;transform:scale(.96);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1);z-index:-1;pointer-events:none}
+.gx-zoom:hover{transform:scale(1.16);z-index:30;color:#1D1D1F !important}
+.gx-zoom:hover::before{opacity:1;transform:none}
+.gx-zoom.gx-zw:hover{transform:scale(1.06)}
+.gx-theme .gx-scr>div{transition:filter .5s ease}
+.gx-theme.gx-dark .gx-scr>div{filter:invert(1) hue-rotate(180deg)}
+.gx-theme img{transition:filter .5s ease}
+.gx-theme.gx-dark img{filter:invert(1) hue-rotate(180deg)}
+.gx-lift{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s ease;}
+.gx-lc{transform-origin:50% 50%} .gx-lt{transform-origin:0 50%}
+.gx-lift:hover{transform:translateY(-4px) scale(1.025)}
+.gx-lc:hover{filter:drop-shadow(0 22px 30px rgba(0,0,0,0.10))}
+.gx-lp{transform-origin:50% 60%} .gx-lp:hover{transform:translateY(-8px) scale(1.02)}
+.gx-li:hover{transform:scale(1.12)}
+@keyframes gx-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gx-marq:hover{animation-play-state:paused}
+@keyframes gx-heroin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.gx-heroin{animation:gx-heroin .9s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.gx-marq,.gx-heroin{animation:none}}
+.gx-tryw{position:relative;z-index:1;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%}
+.gx-tryw:hover{transform:translateY(-24px) scale(1.2);z-index:40}
+@media (prefers-reduced-motion:reduce){.gx-zoom,.gx-zoom::before,.gx-lift{transition:none}}
+@keyframes gx-rise{0%{opacity:0;transform:translateY(90px)}35%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+@supports (animation-timeline: view()){.gx-rise{animation:gx-rise linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}
+
+::view-transition-old(root){animation:gx-out .22s ease both}
+::view-transition-new(root){animation:gx-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gx-out{to{opacity:0;transform:scale(.985)}}
+@keyframes gx-in{from{opacity:0;transform:translateY(12px) scale(.99)}}
+@keyframes gx-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gx-fade{from{opacity:0}to{opacity:1}}
+.gx-page>:not(nav):not(header){animation:gx-enter .42s cubic-bezier(.2,.8,.2,1) both}
+.gx-page>header{animation:gx-fade .3s ease both}
+.gx-page a,.gx-page button{transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .18s ease;-webkit-tap-highlight-color:transparent}
+.gx-page a:active,.gx-page button:active{transform:scale(.96);opacity:.85}
+@keyframes gx-wig{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gx-wig{animation:gx-wig .32s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes gx-swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gx-stamp{0%{opacity:0;transform:translateY(26px) rotate(-5deg) scale(.94)}60%{opacity:1}100%{opacity:1;transform:none}}
+.gx-swap{animation:gx-swap .42s cubic-bezier(.2,.8,.2,1) both}
+.gx-stamp{animation:gx-stamp .5s cubic-bezier(.2,.9,.25,1.1) both;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.gx-page *,.gx-page>*{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+
+.gx-vid.on .gx-vplay{opacity:0;transform:scale(.8)}.gx-vid:not(.on):hover .gx-vplay{transform:scale(1.08)}
