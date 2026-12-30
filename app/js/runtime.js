@@ -149,8 +149,10 @@
       const k = window.innerWidth / designWidth;
       if ('zoom' in stage.style) stage.style.zoom = k; else { stage.style.transform = 'scale(' + k + ')'; stage.style.transformOrigin = '0 0'; }
       if (root) { root.style.width = designWidth + 'px'; root.style.height = Math.ceil(window.innerHeight / k) + 'px'; }
-      // the top menu bar gets the same on-screen size as the Galmatics Case menu bar
+      // the top menu bar keeps a fixed on-screen size
       const W = window.innerWidth, H = window.innerHeight, ck = W >= 1900 ? Math.max(1, Math.min(W / 1440, H / 900)) : 1;
+      // copy text keeps a fixed on-screen size
+      stage.style.setProperty('--tsn', String(ck / k)); stage.style.setProperty('--vw', String(W / 100)); stage.style.setProperty('--vh', String(H / 100));
       stage.querySelectorAll('.gx-navz').forEach((n) => {
         const kref = parseFloat(n.dataset.kref) || 1, z = (ck / kref) / k;
         if ('zoom' in n.style) n.style.zoom = z;

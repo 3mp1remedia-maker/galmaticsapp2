@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Galmatics</title>
+<meta name="description" content="Galmatics: satu akun untuk berdua. Feed untuk diskusi yang serius, galeri berdua yang seru.">
+<style>
+@font-face{font-family:"GSans";src:url(../galeri/assets/sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"GSans";src:url(../galeri/assets/sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GSerif";src:url(../galeri/assets/serif.woff2) format("woff2");font-display:swap}
+:root{--ink:#1d1d1f;--mut:#6e6e73;--soft:#86868b;--line:#d2d2d7;--tile:#f5f5f7;--g:#B9F542;--gd:#5b8a00;--pw:clamp(168px,17vw,232px);--f:-apple-system,BlinkMacSystemFont,"SF Pro Display","GSans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.47 var(--f);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+a{color:inherit}
+.w{width:min(1080px,calc(100% - 44px));margin:0 auto}
+/* same width as the Galmatics web on 16:10 screens */
+@media (min-width:1200px){.w{width:min(1840px,calc(100% - 56px))}}
+.c{text-align:center}
+
+/* nav */
+.gn{position:sticky;top:0;z-index:50;height:52px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.gn .w{height:100%;display:flex;align-items:center;gap:22px}
+.gn .lg{font-weight:700;font-size:19px;letter-spacing:-.04em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.gn .lg i{width:22px;height:22px;border-radius:7px;background:var(--g);display:grid;place-items:center;font-style:normal;font-size:13px}
+.gn a.l{font-size:12.5px;color:#424245;text-decoration:none;letter-spacing:-.01em;transition:color .2s}
+.gn a.l:hover,.gn a.l.on{color:var(--ink)}
+.gn .bk{font-size:12.5px;color:var(--mut);text-decoration:none}
+.gn .cta{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none}
+@media (max-width:860px){.gn a.l{display:none}}
+
+/* type */
+.eb{margin:0 0 10px;font-size:19px;font-weight:600;color:var(--gd);letter-spacing:-.02em}
+.t1{margin:0;font-size:clamp(56px,11vw,128px);line-height:1.02;font-weight:700;letter-spacing:-.055em}
+.t2{margin:0;font-size:clamp(38px,6.4vw,76px);line-height:1.05;font-weight:700;letter-spacing:-.045em}
+.t3{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.035em}
+.lead{margin:22px auto 0;max-width:720px;font-size:clamp(19px,2.1vw,24px);line-height:1.38;color:var(--mut);font-weight:500;letter-spacing:-.025em}
+.lead b{color:var(--ink);font-weight:600}
+.sub{margin:16px auto 0;max-width:640px;font-size:17px;color:var(--mut)}
+.cta2{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:17px;transition:transform .3s cubic-bezier(.2,.8,.3,1),background .2s}
+.btn:hover{background:#000;transform:scale(1.04)}
+.lk{color:#0066cc;text-decoration:none;font-size:19px;display:inline-flex;align-items:center;height:46px}
+.lk:hover{text-decoration:underline}
+
+/* every piece of text rises a little under the pointer */
+.hv{transition:transform .45s cubic-bezier(.2,.8,.25,1),color .3s;will-change:transform}
+@media (hover:hover){.hv:hover{transform:translateY(-4px) scale(1.035)}}
+
+/* sections */
+.sec{padding:clamp(90px,12vw,150px) 0}
+.sec.tl{background:var(--tile)}
+.gap{height:56px}
+
+/* phones: one size everywhere */
+.ph{display:block;width:var(--pw);height:auto;aspect-ratio:505/1000;flex:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18));transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.phs{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2.2vw,30px);margin-top:64px}
+.phs figure{margin:0;text-align:center;flex:none;width:var(--pw)}
+.phs figcaption{margin-top:18px;font-size:15px;font-weight:600}
+.phs figcaption span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+@media (hover:hover){.phs figure:hover .ph{transform:translateY(-10px)}}
+@media (max-width:760px){
+  :root{--pw:min(42vw,200px)}
+  .phs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 20px;margin-left:-22px;margin-right:-22px;scrollbar-width:none}
+  .phs::-webkit-scrollbar{display:none}
+  .phs figure{scroll-snap-align:center}
+  .tile{padding:34px 0 0}
+  .tile>h3,.tile>p{padding:0 22px}
+  .tile.tx{padding:34px 22px}
+  .tile .two{gap:12px}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.8,.25,1),transform 1s cubic-bezier(.2,.8,.25,1)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* hero */
+.hero{padding:clamp(70px,9vw,110px) 0 0;overflow:hidden}
+.hero .meta{margin:0 0 18px;font-size:14px;color:var(--soft)}
+.hero .phs{margin-top:72px}
+.hero .phs .ph{transform:translateY(40px);filter:none}
+.hero .phs.on .ph{transform:none}
+
+/* the ring */
+.ring-sec{overflow:hidden}
+.rd{position:relative;width:min(420px,80vw);aspect-ratio:3/2;margin:80px auto 0}
+.rd .rr{position:absolute;inset:0}
+.rd .ring{position:absolute;inset:0;border-radius:999px;background:#0d1806;box-shadow:0 0 0 clamp(7px,2.4vw,12px) var(--g),0 0 70px 6px rgba(185,245,66,.45);opacity:0;transform:scale(1.25)}
+.rd .fc{position:absolute;top:9.4%;width:54.2%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 clamp(7px,2.4vw,12px) #0d1806;background:#ccc}
+.rd .fc img{width:100%;height:100%;object-fit:cover;display:block}
+.rd .fc.a{left:6.25%;z-index:2;transform:translateX(-80%) rotate(-24deg);opacity:0}
+.rd .fc.b{right:6.25%;z-index:1;transform:translateX(80%) rotate(24deg);opacity:0}
+.rd .dot{display:none}
+.rd.play .fc.a{animation:fa 1s cubic-bezier(.2,1.3,.4,1) forwards}
+.rd.play .fc.b{animation:fb 1s cubic-bezier(.2,1.3,.4,1) forwards}
+.rd.play .ring{animation:rg .6s .8s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes fa{0%{transform:translateX(-80%) rotate(-24deg);opacity:0}25%{opacity:1}75%{transform:translateX(6%)}100%{transform:none;opacity:1}}
+@keyframes fb{0%{transform:translateX(80%) rotate(24deg);opacity:0}25%{opacity:1}75%{transform:translateX(-6%)}100%{transform:none;opacity:1}}
+@keyframes rg{to{transform:none;opacity:1}}
+/* replay: from where they sit, the two drift apart and come back together */
+.rd.again .fc.a{animation:fa2 1.9s cubic-bezier(.45,0,.25,1) both}
+.rd.again .fc.b{animation:fb2 1.9s cubic-bezier(.45,0,.25,1) both}
+.rd.again .ring{animation:rg2 1.9s cubic-bezier(.45,0,.25,1) both}
+@keyframes fa2{0%{transform:none;opacity:1}42%,52%{transform:translateX(-62%) rotate(-12deg);opacity:1}86%{transform:translateX(4%)}100%{transform:none;opacity:1}}
+@keyframes fb2{0%{transform:none;opacity:1}42%,52%{transform:translateX(62%) rotate(12deg);opacity:1}86%{transform:translateX(-4%)}100%{transform:none;opacity:1}}
+@keyframes rg2{0%{transform:none;opacity:1}30%,62%{transform:scale(1.18);opacity:0}100%{transform:none;opacity:1}}
+.replay{margin-top:56px;border:0;background:none;color:#0066cc;font:inherit;font-size:17px;cursor:pointer}
+.replay:hover{text-decoration:underline}
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+.var{background:var(--tile);border-radius:28px;padding:40px 24px 34px;text-align:center}
+.var h3{margin:26px 0 6px;font-size:22px;letter-spacing:-.03em}
+.var p{margin:0;color:var(--mut);font-size:15px}
+.mini{position:relative;display:inline-block;width:144px;height:96px;vertical-align:middle}
+.mini .rg{position:absolute;inset:0;border-radius:99px;background:#0d1806;box-shadow:0 0 0 6px var(--g),0 0 26px rgba(185,245,66,.45)}
+.mini i{position:absolute;top:9px;width:78px;height:78px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #0d1806;font-style:normal}
+.mini i img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .a{left:9px;z-index:2}.mini .b{right:9px;z-index:1}
+.mini .e{background:#050505;box-shadow:inset 0 0 0 2px #3a3a3a,0 0 0 6px #0d1806;color:var(--g);display:grid;place-items:center}
+.mini .e svg{width:34px;height:34px}
+.mini.half .rg{box-shadow:0 0 0 6px var(--g),0 0 18px rgba(185,245,66,.3)}
+.pysq{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:20px;background:#0B5FA5;color:#fff;font-weight:700;font-size:34px;letter-spacing:-.05em;vertical-align:middle}
+.pyb{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:#12210a;color:var(--g);font-size:12px;font-weight:700;margin-left:10px;vertical-align:middle}
+.every{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;margin-top:110px;text-align:left}
+.every ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.every li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--mut)}
+.every li b{color:var(--ink);font-weight:600;display:block}
+.every li i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--tile);display:grid;place-items:center;font-style:normal;font-size:17px}
+.mock{background:#000;color:#e7e7e4;border-radius:30px;padding:8px 0;box-shadow:0 40px 70px -30px rgba(0,0,0,.45);font-size:15px;letter-spacing:-.01em;overflow:hidden}
+.mp{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 20px;border-bottom:1px solid #222}
+.mp:last-child{border-bottom:0}
+.mp .av{position:relative;width:52px;height:52px}
+.mp .av .rg{position:absolute;left:-4px;right:-4px;top:50%;height:40px;transform:translateY(-50%);border-radius:99px;background:#0d1806;box-shadow:0 0 0 2px var(--g),0 0 12px -2px rgba(185,245,66,.45)}
+.mp .av i{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #0d1806}
+.mp .av i img{width:100%;height:100%;object-fit:cover;display:block}
+.mp .av .a{left:-1px;z-index:2}.mp .av .b{right:-1px;z-index:1}
+.mp .av .e{background:#050505;color:var(--g);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #3a3a3a,0 0 0 2px #0d1806}
+.mp .av .e svg{width:18px;height:18px}
+.mp .av.py i{display:none}.mp .av.py .rg{display:none}
+.mp .av.py::after{content:"K";position:absolute;inset:6px;border-radius:12px;background:#0B5FA5;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.mp .h{font-size:14.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mp .h b{color:#fff}.mp .h span{color:#8a8a86}
+.mp .h .pb{height:18px;padding:0 7px;border-radius:99px;background:#12210a;color:var(--g);font-size:11px;font-weight:700;display:inline-flex;align-items:center}
+.mp p{margin:3px 0 8px;color:#e7e7e4}
+.mp .ac{display:flex;gap:18px;color:#8a8a86;font-size:13px}
+.mp .ac .on{color:#ff3b47}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:70px}
+.tile{position:relative;background:var(--tile);border-radius:30px;padding:44px 34px 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sec.tl .tile{background:#fff}
+.tile h3{margin:0;font-size:clamp(24px,2.5vw,32px);line-height:1.1;letter-spacing:-.035em}
+.tile p{margin:12px 0 0;color:var(--mut);font-size:16px;max-width:420px}
+.tile .ph{margin-top:auto;padding-top:0;margin-bottom:calc(var(--pw) * -.42)}
+.tile>.ph{margin-top:36px}
+.tile.s2{grid-column:span 2}.tile.s3{grid-column:span 3}.tile.s4{grid-column:span 4}.tile.s6{grid-column:span 6}
+.tile.tx{justify-content:center;padding-bottom:44px;min-height:300px}
+.tile .big{font-size:clamp(56px,7vw,92px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.tile .big.g{background:linear-gradient(120deg,#5b8a00,#9ad61e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile.dark,.sec.tl .tile.dark{background:#000;color:#f5f5f7}
+.tile.dark p{color:#a1a1a6}
+.tile .two{display:flex;gap:clamp(14px,2.2vw,30px);margin-top:auto;padding-top:36px}
+.tile .two .ph{margin-bottom:calc(var(--pw) * -.42)}
+.cwdemo{position:relative;margin-top:22px;width:200px;aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.cwdemo img{width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.15)}
+.cwdemo span{position:absolute;inset:0;display:grid;place-content:center;color:#fff;font-weight:600;font-size:15px}
+.cwdemo span i{display:block;font-style:normal;font-weight:400;font-size:12px;opacity:.8}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.tile.s2,.tile.s3,.tile.s4,.tile.s6{grid-column:span 2}}
+
+.gsm{display:block;width:min(240px,100%);border-radius:18px;overflow:hidden;background:var(--g);text-decoration:none;color:#0b0b0b;box-shadow:0 20px 34px -18px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+.gsm:hover{transform:translateY(-6px) rotate(-1deg)}
+.gsm .gg{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:128px;padding:3px}
+.gsm .gg img{width:100%;height:100%;object-fit:cover;border-radius:12px;min-height:0;display:block}
+.gsm .gg img:first-child{grid-row:span 2}
+.gsm .gg img:nth-of-type(2){grid-column:span 2}
+.gsm .gg em{position:absolute;right:3px;bottom:3px;width:calc((100% - 12px) / 4);height:calc(50% - 4.5px);display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.5);color:#fff;font-style:normal;font-weight:700;font-size:14px}
+.gsm .gf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px}
+.gsm .gf b{font-size:14px;letter-spacing:-.03em}
+.gsm .gf i{font-style:normal;height:28px;padding:0 11px;border-radius:99px;background:#0b0b0b;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+/* points */
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 40px;margin-top:80px;text-align:left}
+.pts div{border-top:1px solid var(--line);padding-top:22px}
+.pts h4{margin:0 0 8px;font-size:21px;letter-spacing:-.03em}
+.pts p{margin:0;color:var(--mut);font-size:16px}
+@media (max-width:760px){.pts{grid-template-columns:1fr;gap:28px}.every{grid-template-columns:1fr;gap:40px}.vars{grid-template-columns:1fr}}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1240px;margin-left:auto;margin-right:auto}
+.split .txt{text-align:left}
+.split .txt .sub{margin-left:0}
+.split .vis{display:flex;justify-content:center;gap:24px}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:50px}.split .txt{text-align:center}.split .txt .sub{margin-left:auto}}
+
+/* macbook */
+.mbk{width:min(1240px,89%);margin:0 auto}
+.mbk .lid{position:relative;background:#0a0a0b;border-radius:min(18px,1.8vw) min(18px,1.8vw) 4px 4px;padding:1.05% 1.05% 1.35%;box-shadow:inset 0 0 0 1px #4a4a4e,inset 0 0 0 2px #0a0a0b,0 0 0 1px #2c2d30}
+.mbk .lid .cam{position:absolute;left:50%;top:.35%;width:.45%;aspect-ratio:1;margin-left:-.225%;border-radius:50%;background:#26262a;z-index:2}
+.mbk .sc{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:min(10px,1vw) min(10px,1vw) 2px 2px;background:#000}
+.mbk .base{position:relative;width:112%;margin-left:-6%;height:0;padding-bottom:2.2%;border-radius:2px 2px 6px 6px;background:linear-gradient(#2b2c2f,#111214);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.mbk .base::before{content:"";position:absolute;left:42%;right:42%;top:0;height:40%;border-radius:0 0 6px 6px;background:#3a3b3f}
+.saf{position:absolute;left:0;right:0;top:0;height:5.4%;display:flex;align-items:center;gap:.7%;padding:0 1.4%;background:#f4f4f5;border-bottom:1px solid #dadadf;z-index:2}
+.saf i{width:1.05%;aspect-ratio:1;border-radius:50%;background:#ff5f57}
+.saf i:nth-child(2){background:#febc2e}.saf i:nth-child(3){background:#28c840}
+.saf span{position:absolute;left:50%;top:19%;transform:translateX(-50%);width:34%;height:62%;border-radius:6px;background:#e5e5e8;display:flex;align-items:center;justify-content:center;font-size:clamp(5px,.95vw,11px);color:#6e6e73;letter-spacing:0}
+#msc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s ease}
+#msc img.on{opacity:1}
+.saf~iframe,#tMac iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;width:1440px}
+.mtabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--tile);margin-top:44px}
+.mtabs button{height:38px;padding:0 18px;border:0;border-radius:99px;background:none;font:600 14px var(--f);color:var(--mut);cursor:pointer;transition:background .3s,color .3s}
+.mtabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.mcap{margin:18px auto 0;max-width:560px;color:var(--mut);font-size:15px;min-height:46px}
+
+/* live try */
+.p3live{--w:var(--pw);position:relative;width:var(--w);aspect-ratio:505/1000;flex:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+.p3live .sc{position:absolute;left:6.99%;right:6.99%;top:2.53%;bottom:2.53%;overflow:hidden;border-radius:16.9%/7.7%;background:#000;transition:background .35s}
+.p3live .sc::before{content:"";position:absolute;z-index:3;top:1.32%;left:50%;width:31.1%;height:4.17%;margin-left:-15.55%;border-radius:99px;background:#000}
+.p3live iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.p3live .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.try{display:flex;justify-content:center;align-items:flex-end;gap:50px;margin-top:64px;flex-wrap:wrap}
+.try .mbk{width:89%}
+.try figure.mf{flex:1 1 560px;max-width:960px}
+.try figure{margin:0;text-align:center}
+.try figcaption{margin-top:18px;font-size:15px;font-weight:600}
+.try figcaption span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+
+/* g/cam */
+.ba{position:relative;width:min(460px,100%);aspect-ratio:4/5;margin:64px auto 0;border-radius:28px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#000;box-shadow:0 40px 60px -30px rgba(0,0,0,.4)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .af{clip-path:inset(0 0 0 var(--x))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none}
+.ba .hd::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.ba .hd i{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ba .hd i::before,.ba .hd i::after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-6px;border:6px solid transparent}
+.ba .hd i::before{left:9px;border-right:8px solid #1d1d1f;border-left:0}
+.ba .hd i::after{right:9px;border-left:8px solid #1d1d1f;border-right:0}
+.ba .lb{position:absolute;bottom:16px;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.ba .lb.l{left:16px}.ba .lb.r{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.fx figure{margin:0;text-align:center}
+.fx img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.fx figure:hover img{transform:scale(1.03)}
+.fx figcaption{margin-top:14px;font-weight:600}
+.fx figcaption span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+
+.pol{position:relative;width:100%;aspect-ratio:88/107;padding:6.5% 6.5% 0;background:#fbfaf6;border-radius:3px;transform:rotate(-2deg);box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 30px -14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.04);transition:transform .6s cubic-bezier(.2,.8,.25,1);background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1.2px),linear-gradient(180deg,#fdfcf8,#f3f1ea);background-size:5px 5px,100% 100%}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:0!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);filter:saturate(.92) contrast(1.02)}
+.pol::after{content:"";position:absolute;left:6.5%;right:6.5%;top:6.5%;aspect-ratio:1/1;box-shadow:inset 0 0 22px rgba(0,0,0,.28);pointer-events:none}
+.pol i{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:400 clamp(15px,1.7vw,22px)/1 "GSerif",Georgia,serif;font-style:italic;color:#3b3a36;letter-spacing:-.01em}
+.pol .pt{position:absolute;left:50%;top:-12px;width:34%;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,235,.65);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
+.fx figure:hover .pol{transform:rotate(0deg) translateY(-6px)}
+.fx figure:hover .pol img{transform:none}
+/* kartu bio */
+.kt{width:min(300px,70vw);perspective:900px;touch-action:pan-y;margin:0 auto}
+.kti{position:relative;border-radius:24px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 70px -28px rgba(0,0,0,.45);will-change:transform}
+.kt.on .kti{transition:transform .08s linear}
+.kti img{display:block;width:100%;height:auto;user-select:none}
+.kti .gl{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.75),rgba(255,255,255,.18) 28%,rgba(255,255,255,0) 55%);opacity:.75}
+.kti .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) var(--gs,45%),transparent calc(var(--gs,45%) + 14%));mix-blend-mode:overlay}
+
+.kdeck{position:relative;width:min(280px,58vw);aspect-ratio:9/16;margin:0 auto;transform:translateX(-14%);perspective:1000px}
+.kc{position:absolute;inset:0;transition:transform .7s cubic-bezier(.22,1.2,.36,1),filter .5s ease;cursor:pointer;touch-action:pan-y}
+.kc[data-s="0"]{z-index:3;transform:none}
+.kc[data-s="1"]{z-index:2;transform:translateX(26%) rotate(6deg) scale(.93);filter:brightness(.97)}
+.kc[data-s="2"]{z-index:1;transform:translateX(50%) rotate(12deg) scale(.86);filter:brightness(.93)}
+.kc[data-s="1"]:hover{transform:translateX(30%) rotate(7deg) scale(.95)}
+.kc[data-s="2"]:hover{transform:translateX(55%) rotate(13deg) scale(.88)}
+.kc .kti{position:relative;border-radius:22px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 34px 60px -26px rgba(0,0,0,.45);will-change:transform}
+.kc .kti img{display:block;width:100%;height:auto;user-select:none}
+.kc .gl{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.75),rgba(255,255,255,.18) 28%,rgba(255,255,255,0) 55%);opacity:.75}
+.kc .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) var(--gs,45%),transparent calc(var(--gs,45%) + 14%));mix-blend-mode:overlay}
+.kc[data-s="0"].live .kti{transition:transform .08s linear}
+@media (max-width:760px){.kdeck{width:min(220px,50vw);transform:translateX(-24%)}}
+/* ecosystem + footer */
+.eco{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:64px;max-width:760px;margin-left:auto;margin-right:auto}
+.eco a{display:block;background:#fff;border-radius:28px;padding:34px 30px;text-decoration:none;text-align:left;transition:transform .5s cubic-bezier(.2,.8,.25,1),box-shadow .4s}
+.eco a:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.3)}
+.eco b{display:block;font-size:22px;letter-spacing:-.03em}
+.eco span{display:block;margin-top:6px;color:var(--mut);font-size:15px}
+.eco em{display:block;margin-top:18px;font-style:normal;color:#0066cc;font-size:15px}
+@media (max-width:760px){.eco,.fx{grid-template-columns:1fr}}
+.ft{padding:30px 0 60px;font-size:12px;color:var(--soft);border-top:1px solid var(--line)}
+.ft .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hv{transition:none}.rd .fc,.rd .ring,.rd .dot{animation:none!important;opacity:1!important;transform:none!important}}
+*,*::before,*::after{cursor:default!important}
+.open{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.open .btn{gap:10px;padding:0 22px 0 26px}
+.open .btn svg{width:18px;height:18px}
+.open p{margin:0;max-width:460px;font-size:15px;color:var(--mut)}
+.open p b{color:var(--ink);font-weight:600}
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<nav class="gn" aria-label="Navigasi halaman">
+ <div class="w">
+  <a class="bk" href="../">‹</a>
+  <a class="lg" href="#top"><i>G</i>Galmatics</a>
+  <a class="l" href="#lingkaran">Lingkaran</a>
+  <a class="l" href="#feed">Feed</a>
+  <a class="l" href="#penyiar">Penyiar</a>
+  <a class="l" href="#profil">Profil</a>
+  <a class="l" href="#gcam">G/Cam</a>
+  <a class="l" href="#pesan">Pesan</a>
+  <a class="cta" href="#coba">Coba</a>
+ </div>
+</nav>
+
+<header class="hero c" id="top">
+ <div class="w">
+  <p class="meta rv">Proposal untuk Prestige · Nastopic Norpathius</p>
+  <h1 class="t1 rv d1">Galmatics.</h1>
+  <p class="lead rv d2"><b>Satu akun. Untuk berdua.</b> Media sosial tempat dua orang memakai satu akun, untuk diskusi yang serius dan galeri yang seru.</p>
+  <div class="cta2 rv d3"><a class="btn" href="#coba">Coba sekarang</a><a class="lk" href="#lingkaran">Lihat konsepnya ›</a></div>
+ </div>
+ <div class="phs rv" id="heroPh">
+  <img class="ph" src="assets/3d/n-solo.webp" alt="Profil yang masih sendiri di Galmatics">
+  <img class="ph" src="assets/3d/n-profil.webp" alt="Profil berdua di Galmatics">
+  <img class="ph" src="assets/3d/n-feed.webp" alt="Feed Galmatics">
+  <img class="ph" src="assets/3d/n-thread.webp" alt="Diskusi di Galmatics">
+  <img class="ph" src="assets/3d/n-ruang.webp" alt="Ruang berdua di Galmatics">
+ </div>
+</header>
+
+<section class="sec ring-sec c" id="lingkaran">
+ <div class="w">
+  <p class="eb rv">Lingkaran</p>
+  <h2 class="t2 rv d1">Dua orang.<br>Satu lingkaran.</h2>
+  <p class="lead rv d2">Di Galmatics, dua orang yang memakai satu akun selalu tampil bersama: dua foto profil yang menyatu di dalam satu ring hijau. Begitu orang melihat ring ini, mereka tahu yang bicara adalah <b>dua orang sekaligus</b>.</p>
+  <div class="rd" id="rd" aria-label="Animasi dua foto profil menyatu di dalam satu ring">
+   <div class="rr"><span class="ring"></span><i class="fc a"><img src="../galeri/assets/ava-clara.jpg" alt=""></i><i class="fc b"><img src="../galeri/assets/ava-meli.jpg" alt=""></i><span class="dot"></span></div>
+  </div>
+  <button class="replay" id="replay">Putar lagi ↻</button>
+
+  <div class="vars">
+   <div class="var rv"><span class="mini"><span class="rg"></span><i class="a"><img src="../galeri/assets/ava-clara.jpg" alt=""></i><i class="b"><img src="../galeri/assets/ava-meli.jpg" alt=""></i></span><h3>Berdua</h3><p>Dua foto, satu ring. Akun yang sudah lengkap.</p></div>
+   <div class="var rv d1"><span class="mini half"><span class="rg"></span><i class="a"><img src="../galeri/assets/sa-01.jpg" alt=""></i><i class="b e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span><h3>Masih sendiri</h3><p>Ring yang sama, satu kursi masih kosong. Ketuk untuk melihat profilnya.</p></div>
+   <div class="var rv d2"><span class="pysq">K</span><span class="pyb">Penyiar</span><h3>Penyiar</h3><p>Media berita terverifikasi. Satu-satunya akun yang tidak berdua.</p></div>
+  </div>
+
+  <div class="every">
+   <div>
+    <h3 class="t3 rv">Muncul di mana-mana.</h3>
+    <p class="sub rv d1" style="margin-left:0">Tidak ada yang memisahkan dua orang di dalam satu akun, kecuali akunnya memang masih sendiri.</p>
+    <ul>
+     <li class="rv d1"><i>✎</i><span><b>Postingan</b>Ditulis atas nama berdua, bukan salah satu.</span></li>
+     <li class="rv d2"><i>💬</i><span><b>Komentar & balasan</b>Setiap tanggapan membawa ring yang sama.</span></li>
+     <li class="rv d3"><i>♡</i><span><b>Like</b>Satu like dari satu akun berdua.</span></li>
+     <li class="rv d4"><i>✉︎</i><span><b>Pesan</b>DM antar akun tampil sebagai dua sisi: kalian berdua dan mereka berdua.</span></li>
+    </ul>
+   </div>
+   <div class="mock rv d2" aria-label="Contoh postingan di feed">
+    <div class="mp"><span class="av"><span class="rg"></span><i class="a"><img src="../galeri/assets/av-kevin.jpg" alt=""></i><i class="b"><img src="../galeri/assets/av-sasha.jpg" alt=""></i></span><div><div class="h"><b>kevinnn × sashaa</b><span>@kevsas · 15m</span></div><p>Yang jarang dibahas: banyak lulusan baru nolak kerja informal karena gengsi.</p><div class="ac"><span class="on">♥ 1,2k</span><span>💬 48</span><span>❝</span></div></div></div>
+    <div class="mp"><span class="av"><span class="rg"></span><i class="a"><img src="../galeri/assets/ava-clara.jpg" alt=""></i><i class="b"><img src="../galeri/assets/ava-meli.jpg" alt=""></i></span><div><div class="h"><b>claraarinie × melivindah</b><span>@clalin · 9m</span></div><p>Setuju. Kerja informal itu pintu masuk, bukan tanda gagal.</p><div class="ac"><span>♡ 312</span><span>Balas</span></div></div></div>
+    <div class="mp"><span class="av"><span class="rg"></span><i class="a"><img src="../galeri/assets/sa-03.jpg" alt=""></i><i class="b e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i></span><div><div class="h"><b>selinee</b><span>@selinee · 4m</span></div><p>Pertanyaan jujur: kerja informal yang aman itu yang kayak gimana?</p><div class="ac"><span>♡ 27</span><span>Balas</span></div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec tl c" id="feed">
+ <div class="w">
+  <p class="eb rv">Feed</p>
+  <h2 class="t2 rv d1">Feed untuk yang<br>suka berpikir.</h2>
+  <p class="lead rv d2">Feed Galmatics dirancang untuk obrolan yang panjang, kritis, dan apa adanya. Gelap, rapat, dan nyaman dibaca, dengan kolom komentar sebagai pusatnya.</p>
+  <div class="bento">
+   <div class="tile s6 rv"><h3>Satu layar, banyak bahan obrolan.</h3><p>Tulisan, foto, dan berita tersusun rapat. Di laptop, feed terbagi tiga kolom.</p><div class="two"><img class="ph" src="assets/3d/n-feed.webp" alt="Feed Galmatics, bagian atas" loading="lazy"><img class="ph" src="assets/3d/n-feed2.webp" alt="Feed Galmatics dengan postingan foto" loading="lazy"></div></div>
+   <div class="tile s3 rv"><h3>Live Photo, bukan video.</h3><p>Tekan dan tahan untuk menghidupkan tiga detik. Tidak ada tombol play, tidak ada video panjang.</p><img class="ph" src="assets/3d/n-live.webp" alt="Postingan Live Photo" loading="lazy"></div>
+   <div class="tile s3 rv d1"><h3>Banyak foto, satu tumpukan.</h3><p>Di feed tampil bertumpuk. Di dalam postingan, geser satu per satu seperti carousel.</p><img class="ph" src="assets/3d/n-car.webp" alt="Carousel foto di dalam postingan" loading="lazy"></div>
+   <div class="tile s2 tx rv"><div class="gsm" role="img" aria-label="Contoh kartu pamer galeri"><span class="gg"><img src="../galeri/assets/f00.jpg" alt=""><img src="../galeri/assets/f02.jpg" alt=""><img src="../galeri/assets/f03.jpg" alt=""><img src="../galeri/assets/f04.jpg" alt=""><em>+11</em></span><span class="gf"><b>galeri Clalin</b><i>Lihat galeri</i></span></div><h3 style="margin-top:22px">Pamer galeri di feed.</h3><p>Satu postingan membawa orang dari diskusi langsung ke galeri berdua kalian.</p></div>
+   <div class="tile s2 tx dark rv d1"><h3>Konten berat? Disamarkan dulu.</h3><div class="cwdemo"><img src="../galeri/assets/r19.jpg" alt=""><span>Konten berat<i>ketuk untuk lihat</i></span></div></div>
+   <div class="tile s2 tx rv d2"><div class="big">❝</div><h3 style="margin-top:14px">Kutip & bagikan.</h3><p>Tanggapi postingan lain di tulisanmu sendiri, atau bagikan link-nya.</p></div>
+   <div class="tile s6 rv"><h3>Diskusi yang bertingkat.</h3><p>Balasan tersusun berjenjang dengan urutan "Paling dibahas" atau "Terbaru". Semua tanggapan dikirim atas nama berdua.</p><div class="two"><img class="ph" src="assets/3d/n-thread.webp" alt="Diskusi bertingkat" loading="lazy"><img class="ph" src="assets/3d/n-tulis.webp" alt="Menulis postingan" loading="lazy"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec c" id="penyiar">
+ <div class="w">
+  <p class="eb rv">Penyiar</p>
+  <h2 class="t2 rv d1">Kabar dari media sungguhan.</h2>
+  <p class="lead rv d2">Penyiar adalah jenis akun khusus untuk media berita yang nyata. Mereka berlangganan untuk menyiarkan kabar di Galmatics, dan menjadi satu-satunya akun yang tidak berdua.</p>
+  <div class="phs">
+   <figure class="rv"><img class="ph" src="assets/3d/n-topik.webp" alt="Topik berita dari beberapa Penyiar" loading="lazy"><figcaption>Satu topik, banyak media<span>Berita sejenis dikumpulkan per topik.</span></figcaption></figure>
+   <figure class="rv d1"><img class="ph" src="assets/3d/n-thread.webp" alt="Diskusi di bawah berita Penyiar" loading="lazy"><figcaption>Diskusi di bawah berita<span>Kabar menjadi bahan obrolan.</span></figcaption></figure>
+  </div>
+  <div class="pts">
+   <div class="rv"><h4>Terverifikasi</h4><p>Hanya badan pers yang sah. Labelnya jelas: Penyiar.</p></div>
+   <div class="rv d1"><h4>Membayar akun, bukan jangkauan</h4><p>Berlangganan tidak membuat berita naik lebih tinggi di feed.</p></div>
+   <div class="rv d2"><h4>Kartu berita yang khas</h4><p>Logo, judul, ringkasan, foto, dan tautan "Baca artikel lengkap".</p></div>
+   <div class="rv"><h4>Dikelompokkan per topik</h4><p>"+2 berita di topik ini" mempertemukan sudut pandang beberapa media.</p></div>
+   <div class="rv d1"><h4>Koreksi dan sanksi</h4><p>Berita keliru wajib dikoreksi. Pelanggaran berulang dikenai sanksi.</p></div>
+   <div class="rv d2"><h4>Aturan yang sama untuk semua</h4><p>Termasuk Nastopic sebagai pengembang Galmatics.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec tl c" id="profil">
+ <div class="w">
+  <p class="eb rv">Profil berdua</p>
+  <h2 class="t2 rv d1">Galeri yang ingin<br>dipamerkan.</h2>
+  <p class="lead rv d2">Kalau feed itu serius, profil adalah tempat bersenang-senang. Penuh warna, penuh foto, dan dibuka dengan dua foto profil yang terbang lalu menyatu di dalam ring.</p>
+  <div class="phs">
+   <figure class="rv"><img class="ph" src="assets/3d/n-profil.webp" alt="Profil berdua" loading="lazy"><figcaption>Foto<span>Grid rapat, banyak foto sekaligus.</span></figcaption></figure>
+   <figure class="rv d1"><img class="ph" src="assets/3d/n-album.webp" alt="Album otomatis" loading="lazy"><figcaption>Album<span>Tersusun sendiri per bulan dan efek.</span></figcaption></figure>
+   <figure class="rv d2"><img class="ph" src="assets/3d/n-wall.webp" alt="Dinding kamar" loading="lazy"><figcaption>Dinding<span>Polaroid miring, lengkap dengan tulisan.</span></figcaption></figure>
+   <figure class="rv d3"><img class="ph" src="assets/3d/n-tulisan.webp" alt="Tulisan di profil" loading="lazy"><figcaption>Tulisan<span>Setiap tulisan dalam kotaknya sendiri.</span></figcaption></figure>
+  </div>
+  <div class="pts">
+   <div class="rv"><h4>Polaroid di latar</h4><p>Tempel hingga empat foto sebagai kertas polaroid di bagian atas profil.</p></div>
+   <div class="rv d1"><h4>Warna dan gaya nama</h4><p>Tujuh warna latar dan lima gaya nama, berlaku untuk berdua.</p></div>
+   <div class="rv d2"><h4>Mood masing-masing</h4><p>Emoji kecil di sisi tiap foto profil.</p></div>
+   <div class="rv"><h4>Statistik berdua</h4><p>Hari bareng, jumlah foto, tulisan, dan penghitung pengunjung bergaya web jadul.</p></div>
+   <div class="rv d1"><h4>Tombol Pesan</h4><p>Langsung mengirim pesan ke akun berdua itu.</p></div>
+   <div class="rv d2"><h4>Kartu link di bio</h4><p>Gambar story 9:16 dari galeri kalian, siap dipasang di bio.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w split">
+  <div class="txt">
+   <p class="eb rv">Atur profil</p>
+   <h2 class="t2 rv d1">Tempel. Tulis.<br>Selesai.</h2>
+   <p class="sub rv d2">Pilih foto, tambahkan tulisan kecil, dan Galmatics mengubahnya menjadi kertas polaroid lalu menempelkannya di posisi yang pas. Maksimal empat, supaya nama dan bio tetap terbaca.</p>
+  </div>
+  <div class="vis rv d1"><img class="ph" src="assets/3d/n-atur.webp" alt="Mengatur polaroid di profil" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="sec tl c" id="gcam">
+ <div class="w">
+  <p class="eb rv">G/Cam</p>
+  <h2 class="t2 rv d1">Kamera HP jadul,<br>langsung di dalam.</h2>
+  <p class="lead rv d2">Saat mengunggah ke galeri, pilih efeknya: apa adanya, G/Cam, atau G/Cam di atas kertas polaroid.</p>
+  <div class="ba rv" id="ba" style="--x:50%">
+   <img src="assets/fx-asli.jpg" alt="Foto asli sebelum efek" draggable="false">
+   <img class="af" src="assets/fx-gcam.jpg" alt="Foto yang sama dengan efek G/Cam" draggable="false">
+   <span class="lb l">Asli</span><span class="lb r">G/Cam</span>
+   <span class="hd" aria-hidden="true"><i></i></span>
+   <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan foto asli dan G/Cam">
+  </div>
+  <div class="fx">
+   <figure class="rv"><img src="assets/fx-asli.jpg" alt="Foto tanpa efek" loading="lazy"><figcaption>Asli<span>Foto apa adanya.</span></figcaption></figure>
+   <figure class="rv d1"><img src="assets/fx-gcam.jpg" alt="Foto dengan efek G/Cam" loading="lazy"><figcaption>G/Cam<span>Warna dan noise kamera HP jadul.</span></figcaption></figure>
+   <figure class="rv d2"><div class="pol" role="img" aria-label="Foto G/Cam di kertas polaroid"><span class="pt"></span><img src="assets/fx-gcam.jpg" alt="" loading="lazy"><i>kita bertiga · 2026</i></div><figcaption>G/Cam Polaroid<span>Dicetak di kertas instan.</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w split">
+  <div class="vis rv"><img class="ph" src="assets/3d/n-solo.webp" alt="Profil yang masih sendiri" loading="lazy"></div>
+  <div class="txt">
+   <p class="eb rv">Nyari partner</p>
+   <h2 class="t2 rv d1">Kursi kosong<br>yang menunggu.</h2>
+   <p class="sub rv d2">Yang mendaftar sendirian tetap tampil, dengan ring yang sama dan satu kursi kosong bertanda +. Di atas feed ada barisan orang yang sedang mencari partner. Ajakan menjadi satu akun hanya bisa dikirim dari profilnya, jadi orang melihat dulu siapa yang diajaknya. Satu akun, maksimal dua orang.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec tl c" id="pesan">
+ <div class="w">
+  <p class="eb rv">Pesan</p>
+  <h2 class="t2 rv d1">Ruang khusus berdua.</h2>
+  <p class="lead rv d2">Begitu dua orang menjadi satu akun, Galmatics otomatis membuat <b>Ruang berdua</b>, obrolan yang hanya bisa dilihat mereka. Pesan ke akun lain selalu dikirim atas nama berdua.</p>
+  <div class="phs">
+   <figure class="rv"><img class="ph" src="assets/3d/n-chatlist.webp" alt="Daftar pesan" loading="lazy"><figcaption>Daftar pesan<span>Ruang berdua selalu di paling atas.</span></figcaption></figure>
+   <figure class="rv d1"><img class="ph" src="assets/3d/n-ruang.webp" alt="Ruang berdua" loading="lazy"><figcaption>Ruang berdua<span>Tempat sepakat sebelum posting.</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec c" id="laptop">
+ <div class="w">
+  <p class="eb rv">Di layar lebar</p>
+  <h2 class="t2 rv d1">Sama nyamannya<br>di laptop.</h2>
+  <p class="lead rv d2">Menu melayang yang sama, tata letak yang memanfaatkan layar lebar.</p>
+  <div class="mbk rv" style="margin-top:60px"><div class="lid"><i class="cam"></i><div class="sc" id="msc">
+   <img class="on" src="assets/pc-feed.jpg" alt="Feed tiga kolom di laptop" data-k="feed">
+   <img src="assets/pc-thread.jpg" alt="Postingan dan diskusi berdampingan di laptop" data-k="thread" loading="lazy">
+   <img src="assets/pc-profil.jpg" alt="Profil berdua di laptop" data-k="profil" loading="lazy">
+   <img src="assets/pc-chat.jpg" alt="Pesan di laptop" data-k="chat" loading="lazy">
+  </div></div><div class="base"></div></div>
+  <div class="mtabs rv" role="tablist" aria-label="Tampilan laptop"><button class="on" data-k="feed">Feed</button><button data-k="thread">Postingan</button><button data-k="profil">Profil</button><button data-k="chat">Pesan</button></div>
+  <p class="mcap" id="mcap">Feed terbagi tiga kolom selebar layar, postingan unggulan tetap paling atas.</p>
+ </div>
+</section>
+
+<section class="sec tl">
+ <div class="w split">
+  <div class="txt">
+   <p class="eb rv">Kartu link di bio</p>
+   <h2 class="t2 rv d1">Ajak orang<br>berkunjung.</h2>
+   <p class="sub rv d2">Galmatics membuat gambar story 9:16 dari foto galeri, emoji, dan nama berdua, dengan warna masing-masing galeri. Pasang di story, lalu biarkan orang menemukan galeri kalian lewat link di bio.</p><p class="sub rv d3" style="font-size:14px;color:var(--soft)">Arahkan kursor ke kartu di belakang untuk menukarnya ke depan.</p>
+  </div>
+  <div class="vis rv d1"><div class="kdeck" id="kdeck" aria-label="Tiga contoh kartu link di bio"><div class="kc" data-i="0"><div class="kti"><img src="assets/kartu-bio.jpg" alt="Contoh kartu link di bio galeri Clalin" loading="lazy" draggable="false"><span class="gl"></span><span class="sh"></span></div></div><div class="kc" data-i="1"><div class="kti"><img src="assets/kartu-bio-2.jpg" alt="Contoh kartu link di bio galeri Kevsas" loading="lazy" draggable="false"><span class="gl"></span><span class="sh"></span></div></div><div class="kc" data-i="2"><div class="kti"><img src="assets/kartu-bio-3.jpg" alt="Contoh kartu link di bio galeri Farelia" loading="lazy" draggable="false"><span class="gl"></span><span class="sh"></span></div></div></div></div>
+ </div>
+</section>
+
+<section class="sec c" id="coba">
+ <div class="w">
+  <p class="eb rv">Coba</p>
+  <h2 class="t2 rv d1">Cobain sekarang.</h2>
+  <p class="lead rv d2">Prototipe ini benar-benar bisa dipakai. Scroll feed, buka profil, kirim pesan.</p>
+  <div class="try" id="tryw">
+   <figure class="rv"><div class="p3live" id="tHp"><div class="sc"><iframe title="Galmatics di layar HP" data-src="../galeri/#/demo" loading="lazy"></iframe></div><img class="fr" src="assets/3d/hole.webp" alt=""></div><figcaption>Di HP<span>satu kolom yang rapat</span></figcaption></figure>
+   <figure class="mf rv d1"><div class="mbk" id="tMac"><div class="lid"><i class="cam"></i><div class="sc"><iframe title="Galmatics di layar laptop" data-src="../galeri/#/demo" loading="lazy"></iframe></div></div><div class="base"></div></div><figcaption>Di laptop<span>tiga kolom, selebar layar</span></figcaption></figure>
+  </div>
+  <div class="open rv">
+   <a class="btn" href="../galeri/#/demo" onclick="try{sessionStorage.setItem('gx_prop',location.pathname+'#coba')}catch(e){}">Buka web Galmatics<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <p>Layar penuh, semua fitur bisa dipakai. Tombol <b>Proposal</b> di sisi kiri layar membawa kamu kembali ke sini.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec tl c">
+ <div class="w">
+  <p class="eb rv">Ekosistem</p>
+  <h2 class="t2 rv d1">Bagian dari The Greater Nastopic.</h2>
+  <div class="eco">
+   <a class="rv" href="#coba"><b>Galmatics</b><span>Satu akun untuk berdua.</span><em>Coba di halaman ini ›</em></a>
+   <a class="rv d1" href="../#media"><b>Media Empire</b><span>Kanal konten yang nantinya mengenalkan Galmatics.</span><em>Lihat videonya ›</em></a>
+  </div>
+ </div>
+</section>
+
+<footer class="ft"><div class="w"><span>Galmatics · proposal untuk Prestige oleh Nastopic Norpathius</span><span>Postingan Penyiar di prototipe ini contoh dari media aslinya. Akun pengguna fiktif.</span></div></footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // reveal on scroll
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  document.querySelectorAll('.rv').forEach(function (el) { if (io) io.observe(el); else el.classList.add('on'); });
+
+  // every text grows and lifts a little under the pointer, from its own side
+  document.querySelectorAll('h1,h2,h3,h4,p,li,figcaption,.big,.pyb').forEach(function (el) {
+    if (el.closest('.mock,.gn,.ba,.mtabs')) return;
+    el.classList.add('hv');
+    var a = getComputedStyle(el).textAlign; el.style.transformOrigin = a === 'center' ? '50% 50%' : a === 'right' || a === 'end' ? '100% 50%' : '0 50%';
+  });
+
+  // the ring: two faces fly in and lock together
+  var rd = document.getElementById('rd');
+  function play() { rd.classList.remove('play'); void rd.offsetWidth; rd.classList.add('play'); }
+  if (reduce) rd.classList.add('play');
+  else if ('IntersectionObserver' in window) { var ro = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { play(); ro.disconnect(); } }, { threshold: .5 }); ro.observe(rd); } else play();
+  document.getElementById('replay').onclick = function () {
+    if (reduce) return;
+    if (!rd.classList.contains('play') && !rd.classList.contains('again')) { play(); return; }
+    rd.classList.remove('again'); void rd.offsetWidth; rd.classList.add('again');
+  };
+
+  // laptop screens
+  var cap = { feed: 'Feed terbagi tiga kolom selebar layar, postingan unggulan tetap paling atas.', thread: 'Postingan di kiri, diskusinya di kanan. Tidak ada ruang kosong.', profil: 'Profil berdua dengan polaroid, ring, dan grid enam kolom.', chat: 'Daftar pesan dan percakapan berdampingan. Klik nama untuk membuka profil.' };
+  document.querySelectorAll('.mtabs button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('.mtabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('#msc img').forEach(function (i) { i.classList.toggle('on', i.dataset.k === b.dataset.k); });
+      var m = document.getElementById('mcap'); m.style.opacity = 0; setTimeout(function () { m.textContent = cap[b.dataset.k]; m.style.opacity = 1; }, 180);
+    };
+  });
+  document.getElementById('mcap').style.transition = 'opacity .3s';
+
+  // before / after
+  var ba = document.getElementById('ba');
+  if (ba) { var r = ba.querySelector('input'); r.addEventListener('input', function () { ba.style.setProperty('--x', r.value + '%'); }); }
+
+  // three link-in-bio cards fanned out; touching one behind brings it to the front
+  var deck = document.getElementById('kdeck');
+  if (deck) {
+    var cards = [].slice.call(deck.querySelectorAll('.kc')), order = [0, 1, 2], last = 0, hover = false, t0 = performance.now();
+    function lay() { order.forEach(function (ci, slot) { cards[ci].dataset.s = slot; }); }
+    function front(ci) { var now = performance.now(); if (order[0] === ci || now - last < 520) return; last = now; order = [ci].concat(order.filter(function (x) { return x !== ci; })); lay(); tiltOf(cards[order[1]], 0, 0); }
+    function tiltOf(c, nx, ny) { var k = c.querySelector('.kti'); k.style.transform = 'rotateY(' + (nx * 14).toFixed(2) + 'deg) rotateX(' + (-ny * 14).toFixed(2) + 'deg)'; k.style.setProperty('--gx', (50 + nx * 50) + '%'); k.style.setProperty('--gy', (50 + ny * 50) + '%'); k.style.setProperty('--gs', (45 + nx * 35) + '%'); }
+    lay();
+    cards.forEach(function (c, ci) {
+      c.addEventListener('pointerenter', function (e) { hover = true; if (e.pointerType === 'mouse' && c.dataset.s !== '0') front(ci); });
+      c.addEventListener('click', function () { if (c.dataset.s !== '0') front(ci); });
+      c.addEventListener('pointermove', function (e) { if (c.dataset.s !== '0') return; var b = c.getBoundingClientRect(); c.classList.add('live'); tiltOf(c, ((e.clientX - b.left) / b.width - .5) * 2, ((e.clientY - b.top) / b.height - .5) * 2); });
+      c.addEventListener('pointerleave', function () { c.classList.remove('live'); tiltOf(c, 0, 0); });
+    });
+    deck.addEventListener('pointerleave', function () { hover = false; });
+    (function sway(t) { if (!hover && !reduce) { var a = (t - t0) / 1000; tiltOf(cards[order[0]], Math.sin(a * .8) * .35, Math.cos(a * .6) * .25); } requestAnimationFrame(sway); })(t0);
+    if (!reduce) setInterval(function () { if (!hover && document.visibilityState === 'visible') { tiltOf(cards[order[0]], 0, 0); order = order.slice(1).concat(order[0]); lay(); } }, 3800);
+  }
+
+  // the live app, loaded only when it comes into view, scaled to its device
+  function fit() {
+    var hp = document.querySelector('#tHp iframe'), mac = document.querySelector('#tMac iframe');
+    if (hp) { var box = hp.parentNode, s = (box.clientWidth + 4) / 390, top = -2; hp.style.top = top + 'px'; hp.style.left = '-2px'; hp.style.transform = 'scale(' + s + ')'; hp.style.height = ((box.clientHeight + 4) / s) + 'px'; }
+    if (mac) { var bx = mac.parentNode, w = bx.clientWidth, h = bx.clientHeight, s2 = w / 1440; mac.style.transform = 'scale(' + s2 + ')'; mac.style.height = (h / s2) + 'px'; }
+  }
+  var tw = document.getElementById('tryw');
+  function boot() { tw.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); }); fit(); }
+  if ('IntersectionObserver' in window) { var to = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { boot(); to.disconnect(); } }, { rootMargin: '400px' }); to.observe(tw); } else boot();
+  addEventListener('resize', fit);
+  tw.querySelectorAll('iframe').forEach(function (f) {
+    f.addEventListener('load', function () { try { var d = f.contentDocument, st = d.createElement('style'); st.textContent = 'html,body{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}' + (f.closest('#tHp') ? '#app{padding-top:46px}.pvtop{padding:54px 22px 8px!important}.pvmeta{padding-bottom:40px!important}.pv{background:rgba(6,6,6,.92)!important}' : ''); d.head.appendChild(st); } catch (e) {} fit(); });
+  });
+  setInterval(function () {
+    var f = document.querySelector('#tHp iframe'); if (!f || !f.getAttribute('src')) return;
+    try { var d = f.contentDocument, c = d.querySelector('.pv.on') ? '#0b0b0b' : getComputedStyle(d.body).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)') f.parentNode.style.background = c; } catch (e) {}
+  }, 200);
+
+  // nav: highlight the section in view
+  var links = [].slice.call(document.querySelectorAll('.gn a.l'));
+  addEventListener('scroll', function () {
+    var y = scrollY + 120, cur = null;
+    links.forEach(function (l) { var s = document.querySelector(l.getAttribute('href')); if (s && s.offsetTop <= y) cur = l; });
+    links.forEach(function (l) { l.classList.toggle('on', l === cur); });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

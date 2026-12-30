@@ -2,25 +2,484 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galmatics</title>
-<link rel="stylesheet" href="css/style.css">
-<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{margin:0;height:100%;overflow:hidden;background:#fff}#stage{position:fixed;left:0;top:0}
-.gx-m .gx-rise{animation:none!important;transform:none!important}.gx-m .gx-lift{transition:none}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galmatics — Satu galeri untuk berdua</title>
+<meta name="description" content="Galmatics: media sosial satu akun untuk dua orang. Profil bersama, Streak, galeri publik, dan Galmatics Pro.">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:10;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav .b{font-size:17px;font-weight:600;letter-spacing:-.2px}
+.nav .try{font-size:14px;font-weight:500;padding:7px 15px;border-radius:999px;background:#0071e3;color:#fff}
+.wrap{width:min(1000px,100%);margin:0 auto;padding:0 24px}
+.eb{margin:0;font-size:17px;font-weight:600;color:#0071e3}
+h1{margin:10px 0 0;font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.025em}
+h2{margin:10px 0 0;font-size:clamp(32px,4.2vw,54px);line-height:1.07;font-weight:600;letter-spacing:-.022em}
+p.l{margin:18px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:#6e6e73}
+p.l strong{color:#1d1d1f;font-weight:600}
+.hero{text-align:center;padding:84px 0 0}
+.hero p.l{max-width:640px;margin-left:auto;margin-right:auto}
+.icon{width:112px;height:112px;margin:0 auto 26px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 34px rgba(0,0,0,.1)}
+.icon svg{width:72%;height:72%}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:12px 24px;border-radius:999px;background:#0071e3;color:#fff;font-size:17px;font-weight:500}
+.cta.ghost{background:#f0f0f2;color:#0066cc;margin-left:8px}
+section{padding:110px 0 0}
+.ba{position:relative;width:min(560px,100%);margin:64px auto 0;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.35)}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.ba .tag{position:absolute;bottom:16px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.45);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ba .tag.a{left:16px} .ba .tag.g{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.cap{text-align:center;margin:16px 0 0;font-size:14px;color:#86868b}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;padding:0;list-style:none}
+.why li{padding:28px 26px 30px;border-radius:26px;background:#f5f5f7}
+.why b{display:block;font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.why span{display:block;margin-top:10px;font-size:17px;line-height:1.5;color:#6e6e73}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.two figure{margin:0}
+.two img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#f5f5f7}
+.two figcaption{margin-top:12px;font-size:15px;color:#86868b;text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.three img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:#f5f5f7}
+.traits{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;padding:28px 0 0;list-style:none;border-top:1px solid #e5e5ea}
+.traits b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.traits span{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:#6e6e73}
+.list{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid #e5e5ea}
+.list li{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #e5e5ea;font-size:19px;line-height:1.4}
+.list li span{color:#6e6e73;text-align:right}
+.no{margin-top:22px;font-size:17px;line-height:1.55;color:#86868b}
+.try{display:flex;align-items:center;justify-content:space-between;gap:64px;padding-top:140px}
+.try .tt{flex:1;min-width:0}
+.tips{margin:34px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px}
+.tips li{position:relative;padding-left:24px;font-size:17px;line-height:1.55;color:#6e6e73}
+.tips li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:#0071e3}
+.tips b{font-weight:600;color:#1d1d1f}
+.dev{flex:none;display:flex;flex-direction:column;align-items:center}
+.off{margin-top:22px;padding:11px 22px;border:0;border-radius:999px;background:#f0f0f2;color:#1d1d1f;font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.off:hover{background:#e6e6ea}
+.frm{position:relative;width:338px;height:734px;border-radius:62px;padding:4px;
+ background:linear-gradient(150deg,#f4f5f7,#a2a4a9 20%,#e2e4e7 42%,#85878c 66%,#d2d4d7 84%,#96989d);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 0 2px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.3),0 40px 80px -30px rgba(0,0,0,.45),0 18px 30px -18px rgba(0,0,0,.35)}
+.frm .sb{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,#8f9196,#eceef0 45%,#a3a5aa);box-shadow:0 0 0 .5px rgba(0,0,0,.2)}
+.frm .s1{left:-4px;top:118px;height:30px}.frm .s2{left:-4px;top:170px;height:56px}.frm .s3{left:-4px;top:238px;height:56px}.frm .s4{right:-4px;top:196px;height:88px}
+.scr{position:relative;width:100%;height:100%;border-radius:58px;overflow:hidden;background:#0a0a0b;isolation:isolate;border:10px solid #050505;box-shadow:0 0 0 1px #6f7176}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0a0a0b}
+.scr .isl{position:absolute;top:4px;left:50%;width:104px;height:31px;margin-left:-52px;border-radius:16px;background:#000;z-index:3;pointer-events:none}
+.poster[hidden]{display:none}
+.poster{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f2f0ec;background:#0a0a0b;border:0;cursor:pointer;font:inherit}
+.poster .pic{width:86px;height:86px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.poster .pic svg{width:72%;height:72%}
+.poster b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.poster span:last-child{font-size:14px;color:rgba(242,240,236,.55)}
+.poster:focus-visible{outline:3px solid #0071e3;outline-offset:-6px;border-radius:48px}
+.end{text-align:center;padding:130px 0 0}
+.end p.l{max-width:560px;margin-left:auto;margin-right:auto}
+footer{margin-top:120px;padding:26px 24px 34px;text-align:center;font-size:12px;line-height:18px;color:#86868b;border-top:1px solid #f0f0f2}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (max-width:820px){
+ .wrap{padding:0 20px} .hero{padding-top:56px} section{padding-top:84px}
+ .why{grid-template-columns:1fr} .two,.three{gap:10px} .three{grid-template-columns:repeat(3,1fr)} .three img{border-radius:14px} .two img{border-radius:18px} .traits{grid-template-columns:1fr 1fr;gap:22px}
+ .list li{font-size:17px;flex-direction:column;gap:4px} .list li span{text-align:left;font-size:15px}
+ .cta.ghost{margin-left:0;margin-top:10px}
+ .ba{border-radius:26px;margin-top:44px}
+ .try{flex-direction:column;align-items:stretch;gap:44px;padding-top:96px} .dev{align-self:center} .frm{width:min(290px,74vw);height:calc(min(290px,74vw) * 2.17)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+.shot{display:block;width:100%;height:auto;margin:48px auto 0}
+.shot.mid{max-width:760px}.shot.sm{max-width:340px}
+.cap2{text-align:center;margin:14px 0 0;font-size:14px;color:#86868b}
+.why.four{grid-template-columns:repeat(2,1fr)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:26px 24px 28px;border-radius:24px;background:#f5f5f7}
+.steps i{font-style:normal;display:inline-flex;width:30px;height:30px;border-radius:50%;background:#0071e3;color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.steps b{display:block;margin-top:14px;font-size:19px;line-height:1.3;font-weight:600}
+.steps span{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:#6e6e73}
+.sub3{margin:52px 0 0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#86868b}
+.label{margin:44px 0 0;font-size:17px;font-weight:600;color:#0071e3}
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px}
+.row5 figure{margin:0}
+.row5 img{display:block;width:100%;height:auto}
+.row5 b{display:block;margin-top:14px;font-size:17px;font-weight:600}
+.row5 span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#6e6e73}
+.seg{display:inline-flex;gap:4px;padding:4px;margin-top:34px;border-radius:999px;background:#f0f0f2}
+.seg button{border:0;background:none;font:inherit;font-size:15px;font-weight:500;padding:9px 20px;border-radius:999px;color:#424245;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:#1d1d1f;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid #e5e5ea}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stats b{display:block;font-size:40px;line-height:1;font-weight:600;letter-spacing:-.02em}
+.stats span{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:#6e6e73}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.vid{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .pl{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.vid.playing .pl{opacity:0}
+.vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));font-size:15px;font-weight:600}
+.vid figcaption span{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:2px}
+.end2{text-align:center;padding:130px 0 0}
+@media (max-width:820px){.why.four,.steps,.stats,.stats.four{grid-template-columns:1fr}.stats.four{grid-template-columns:1fr 1fr}
+ .row5{display:flex;overflow-x:auto;gap:14px;margin:36px -20px 0;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}.row5 figure{flex:0 0 62%;scroll-snap-align:center}
+ .vids{display:flex;overflow-x:auto;gap:12px;margin:32px -20px 0;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}.vid{flex:0 0 72%;scroll-snap-align:center}}
+.frm{height:702px}
+.scr .isl{width:30%;height:auto;aspect-ratio:3.4/1;margin-left:-15%;top:9px;border-radius:99px}
+.scr iframe{background:#F5F5F7}
+@media (max-width:820px){.frm{height:calc((min(290px,74vw) - 28px) * 2.1741 + 28px)}}
+.vid .pl,.vid figcaption{pointer-events:none}
+.vid.playing figcaption{opacity:0}
+.vid figcaption{transition:opacity .2s}
+.vid .x{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vid.playing .x{display:flex}
+
+/* ===== apple.com: global nav + footer ===== */
+.gnav{position:relative;z-index:30;height:44px;display:flex;align-items:center;justify-content:center;gap:34px;padding:0 22px;background:rgba(250,250,252,.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);font:400 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.gnav::-webkit-scrollbar{display:none}
+.gnav a{color:#1d1d1f;opacity:.8;text-decoration:none;transition:opacity .2s}
+.gnav a:hover{opacity:1}
+.gnav a.cur{opacity:1;font-weight:600}
+.gnav .gn-home{font-weight:600;opacity:1;letter-spacing:-.02em;font-size:14px}
+@media (max-width:820px){.gnav{gap:13px;padding:0 14px}.gnav a{font-size:11px}.gnav .gn-home{font-size:12.5px}}
+footer.af{margin:110px 0 0;padding:0;border:0;background:#f5f5f7;color:#6e6e73;text-align:left;font:400 12px/1.34 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+.af-in{width:min(1000px,100%);margin:0 auto;padding:18px 24px 24px;box-sizing:border-box}
+@media (max-width:820px){.af-in{padding:18px 20px 24px}}
+.af-note{margin:0;padding:0 0 12px;border-bottom:1px solid #d2d2d7}
+.af-path{margin:12px 0 0;color:#1d1d1f}
+.af-path a{color:#424245;text-decoration:none}.af-path a:hover{text-decoration:underline}
+.af-path span{margin:0 8px;color:#86868b}
+.af-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;padding-top:12px;border-top:1px solid #d2d2d7}
+.af-row nav{display:flex;flex-wrap:wrap;gap:6px 0}
+.af-row nav a{color:#424245;text-decoration:none;padding:0 10px;border-left:1px solid #d2d2d7}
+.af-row nav a:first-child{padding-left:0;border-left:0}
+.af-row nav a:hover{text-decoration:underline}
+
+/* ===== apple.com: typography ===== */
+.hero h1,h1{font-size:clamp(44px,6.2vw,92px);line-height:1.03;font-weight:700;letter-spacing:-.036em}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.06;font-weight:700;letter-spacing:-.03em}
+.eb{font-size:17px;letter-spacing:-.01em}
+p.l{color:#6e6e73;letter-spacing:-.005em}
+p.l strong,p.l b{color:#1d1d1f;font-weight:600}
+.nav{height:52px;padding:0 max(24px,calc((100% - 1000px) / 2 + 24px))}
+@media (max-width:820px){.nav{padding:0 20px}}
+.nav .b{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.nav .try{font-size:12px;font-weight:400;padding:5px 12px;line-height:1.3}
+@media (max-width:820px){h1,.hero h1{font-size:clamp(38px,10.4vw,56px)}h2{font-size:clamp(30px,8.4vw,44px)}.nav .b{font-size:19px}}
+
+.nav .bh{color:#6e6e73;text-decoration:none;font-weight:600}.nav .bh:hover{color:#1d1d1f}.nav .bs{margin:0 8px;color:#c7c7cc;font-weight:400}
+@media (max-width:820px){.nav .b{font-size:17px}}
+
+.ic svg.nic,.icon svg.nic{width:100%!important;height:100%!important}
+
+h1.one,.hero h1.one{white-space:nowrap;font-size:min(88px,calc((min(100vw,1000px) - 48px) / 11.6))}
+@media (max-width:820px){h1.one,.hero h1.one{font-size:calc((100vw - 40px) / 11.6)}}
+</style>
 </head>
 <body>
-<div id="stage">
-<div class="gx-web" style="width:2560px;height:1600px;position:relative;overflow:hidden;background:#fff;color:#1D1D1F;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
-<main class="gx-scroll" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none">
-<div class="gx-navd">
-<nav class="gx-navz" data-kref="1.7778" style="position:sticky;top:0;z-index:50;height:92px;display:flex;align-items:center;gap:50px;padding:0 231px;background:rgba(255,255,255,0.82);backdrop-filter:saturate(1.8) blur(32px);-webkit-backdrop-filter:saturate(1.8) blur(32px)"><a href="../" title="Kembali ke halaman pilihan" style="font-size:32px;font-weight:620;letter-spacing:-0.6px;color:#1D1D1F;margin-right:auto;white-space:nowrap;text-decoration:none">Galmatics</a><button type="button" data-target="sec-duo" onClick="{{go}}" style="appearance:none;border:0;margin:0;cursor:pointer;font:inherit;background:none;padding:0;min-height:78px;font-size:25px;line-height:30px;color:#1D1D1F">Profil bersama</button><button type="button" data-target="sec-streak" onClick="{{go}}" style="appearance:none;border:0;margin:0;cursor:pointer;font:inherit;background:none;padding:0;min-height:78px;font-size:25px;line-height:30px;color:#1D1D1F">Streak</button><button type="button" data-target="sec-biz" onClick="{{go}}" style="appearance:none;border:0;margin:0;cursor:pointer;font:inherit;background:none;padding:0;min-height:78px;font-size:25px;line-height:30px;color:#1D1D1F">Untuk bisnis</button><button type="button" data-target="sec-gallery" onClick="{{go}}" style="appearance:none;border:0;margin:0;cursor:pointer;font:inherit;background:none;padding:0;min-height:78px;font-size:25px;line-height:30px;color:#1D1D1F">Galeri</button><button type="button" data-target="sec-theme" onClick="{{go}}" style="appearance:none;border:0;margin:0;cursor:pointer;font:inherit;background:none;padding:0;min-height:78px;font-size:25px;line-height:30px;color:#1D1D1F">Tampilan</button><button type="button" data-target="sec-try" onClick="{{go}}" style="appearance:none;border:0;margin:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;min-height:57px;padding:0 27px;border-radius:999px;background:#0071E3;color:#fff;font-size:25px;line-height:30px;font-weight:500;white-space:nowrap">Coba</button></nav></div>
-<div id="gx-sections"></div>
+<header class="nav"><span class="b"><a class="bh" href="../">Galmatics</a><span class="bs" aria-hidden="true">›</span>Galmatics App</span><a class="try" href="#coba">Coba Galmatics</a></header>
+<main class="wrap">
+ <div class="hero">
+  <div class="icon rv"><svg viewBox="0 0 100 100" aria-hidden="true" class="nic"><defs>
+<filter id="ig1b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.8"/></filter>
+<filter id="ig1s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<clipPath id="ig1c"><circle cx="59" cy="41" r="22.5"/></clipPath>
+<radialGradient id="ig1f" cx="68%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient>
+<linearGradient id="ig1r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#cfd0d6"/></linearGradient>
+<linearGradient id="ig1k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs>
+<circle cx="41" cy="59" r="22.5" fill="url(#ig1k)"/>
+<circle cx="60.5" cy="44" r="22.5" fill="#000" opacity=".16" filter="url(#ig1s)"/>
+<g clip-path="url(#ig1c)">
+<rect x="30" y="12" width="60" height="60" fill="#fff"/>
+<circle cx="41" cy="59" r="22.5" fill="#050505" filter="url(#ig1b)"/>
+<circle cx="41" cy="59" r="23.5" fill="none" stroke="#a0581f" stroke-width="2.2" opacity=".35" filter="url(#ig1b)"/>
+<circle cx="59" cy="41" r="22.5" fill="url(#ig1f)"/>
+<ellipse cx="64" cy="29" rx="13" ry="7" fill="#fff" opacity=".55" filter="url(#ig1s)"/>
+</g>
+<circle cx="59" cy="41" r="22.1" fill="none" stroke="url(#ig1r)" stroke-width=".9"/>
+<circle cx="59" cy="41" r="21.2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".5"/>
+</svg></div>
+  <p class="eb rv">Galmatics</p>
+  <h1 class="rv one">Satu galeri untuk berdua.</h1>
+  <p class="l rv">Untuk semua cerita yang kalian kumpulkan bersama. Satu akun, dua orang, satu identitas bersama.</p>
+  <div class="rv"><a class="cta" href="#coba">Coba Galmatics <span aria-hidden="true">›</span></a><a class="cta ghost" href="#intro">Lihat cara kerjanya</a></div>
+  <img class="shot rv" src="assets/shots/trio.jpg?v2" width="1800" height="1132" alt="Tiga layar Galmatics: beranda, profil bersama, dan pencarian">
+  <p class="cap2 rv">Segera hadir di iPhone dan Android. Satu akun untuk dua orang, tanpa biaya untuk memulai.</p>
+ </div>
+
+ <section id="intro">
+  <div class="rv">
+   <p class="eb">Memperkenalkan Galmatics</p>
+   <h2>Satu akun, dua orang, satu identitas bersama.</h2>
+   <p class="l">Media sosial saat ini umumnya dirancang untuk digunakan secara individu. Setiap orang punya akun, profil, dan identitas digitalnya masing-masing. Tapi, bagaimana jika ada platform media sosial yang justru dirancang untuk digunakan oleh dua orang dalam satu akun dan satu identitas bersama?</p>
+   <p class="l">Itulah ide di balik Galmatics. Sebuah platform yang memungkinkan dua orang memiliki profil bersama, membagikan foto, video, aktivitas, cerita, dan berbagai momen dalam satu ruang digital.</p>
+   <p class="l">Galmatics juga menawarkan pengalaman sesederhana menggunakan galeri foto di smartphone, hanya saja dalam bentuk publik. Pengguna bisa mengumpulkan berbagai foto dan video dalam satu galeri bersama yang dapat dilihat oleh orang lain. Bisa dibilang, seperti memiliki album digital bersama, tetapi dengan identitas dan ruangnya sendiri di dunia media sosial.</p>
+   <p class="l">Penggunaannya pun tidak terbatas pada pasangan. Galmatics bisa digunakan oleh siapa saja yang ingin berbagi ruang digital dengan orang lain, mulai dari pasangan, sahabat, teman, rekan bisnis, hingga partner kreatif.</p>
+   <p class="l">Galmatics tidak hadir untuk menggantikan atau bersaing secara langsung dengan media sosial yang sudah digunakan saat ini. Sebaliknya, Galmatics ingin menjadi pelengkap dari ekosistem tersebut. Sebuah ruang tambahan yang bisa dibagikan melalui bio Instagram, TikTok, atau profil media sosial lainnya, sehingga orang lain dapat mengenal sisi kebersamaan yang tidak selalu terlihat di akun personal.</p>
+   <p class="l">Seiring berkembangnya pengguna dan komunitas, Galmatics juga memiliki ruang untuk terus beradaptasi dan berkembang menjadi platform media sosial dengan ekosistem yang lebih luas. Dimulai dari konsep sederhana untuk dua orang, dengan potensi untuk menjadi bagian dari keseharian digital lebih banyak orang.</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="rv"><p class="eb">Sorotan</p><h2>Lihat sorotannya.</h2></div>
+  <ul class="why four">
+   <li class="rv"><b>Profil bersama.</b><span>Satu akun untuk dua orang, satu galeri yang dibangun bersama.</span></li>
+   <li class="rv"><b>Streak.</b><span>Setiap tempat yang kalian datangi menjadi pencapaian bersama.</span></li>
+   <li class="rv"><b>Galeri publik.</b><span>Galeri, bukan linimasa. Setiap unggahan adalah foto.</span></li>
+   <li class="rv"><b>Kamera.</b><span>Rasa foto ponsel lama, langsung dari kamera hari ini.</span></li>
+  </ul>
+ </section>
+
+ <section id="profil">
+  <div class="rv">
+   <p class="eb">Profil bersama</p>
+   <h2>Satu akun. Dua orang. Satu cerita.</h2>
+   <p class="l">Di Galmatics, setiap akun dimiliki oleh dua orang. Bukan dua akun yang saling mengikuti, melainkan satu ruang yang dibangun bersama: satu galeri, satu bio, dan satu jejak tempat yang pernah kalian datangi. Setiap foto yang diunggah salah satu dari kalian otomatis menjadi milik berdua, dan setiap perubahan di profil terasa seperti keputusan bersama.</p>
+  </div>
+  <img class="shot mid rv" src="assets/shots/profil.jpg" width="1678" height="1286" alt="Profil bersama clararinie dan melivindah, dan bio yang dibuka seperti surat">
+  <p class="cap2 rv">Kiri: profil bersama. Kanan: bio yang dibuka seperti surat.</p>
+  <ul class="why four">
+   <li class="rv"><b>Dua wajah, satu identitas.</b><span>Dua foto profil ditampilkan bertumpuk. Ketuk salah satunya dan ia bergeser ke depan, sementara yang lain mundur ke belakang. Sederhana, tapi terasa seperti kalian.</span></li>
+   <li class="rv"><b>Bio yang ditulis bersama.</b><span>Bio tidak dibatasi satu baris. Tuliskan bagaimana semuanya dimulai, dan pengunjung membukanya seperti membuka secarik kertas yang kalian tulis berdua.</span></li>
+   <li class="rv"><b>Diedit berdua, kapan saja.</b><span>Kedua pemilik akun dapat mengganti foto profil, nama, bio, foto latar, dan warna profil. Mode edit menandai setiap bagian dengan ikon kecil yang bergerak halus.</span></li>
+   <li class="rv"><b>Warna yang jadi ciri khas.</b><span>Pilih warna latar profil dari palet yang tersedia, dari merah muda, peach, krem, mint, langit, sampai lilac, dan lihat perubahannya seketika.</span></li>
+  </ul>
+ </section>
+
+ <section>
+  <div class="rv">
+   <p class="eb">Kustomisasi profil</p>
+   <h2>Satu aplikasi, banyak kepribadian.</h2>
+   <p class="l">Setiap profil bersama bisa dibuat sepersonal mungkin. Foto latar, dua foto profil, nama, bio, dan warna latar bisa diatur sesuai karakter kalian, sehingga tidak ada dua profil yang terasa sama. Ada yang memilih nuansa motor dan jalanan, ada yang tenang dengan langit berawan, ada yang ramai dengan pola bintang kecil, ada juga yang penuh lelucon keluarga. Inilah beberapa contoh kreativitas yang bisa lahir ketika dua orang menata satu ruang bersama.</p>
+  </div>
+  <img class="shot rv" src="assets/shots/kustom.jpg" width="1800" height="651" alt="Lima contoh profil bersama dengan warna dan foto latar berbeda">
+ </section>
+
+ <section>
+  <div class="rv">
+   <p class="eb">Potential Social Discovery</p>
+   <h2>Temukan partner untuk profil bersama.</h2>
+   <p class="l">Selain membangun profil bersama dengan orang yang sudah dikenal, Galmatics juga membuka kemungkinan bagi pengguna untuk menemukan seseorang yang ingin diajak membangun profil bersama. Misalnya, seorang pengguna dapat menemukan pengguna lain, mulai berkenalan, berinteraksi, hingga akhirnya memutuskan untuk menggabungkan kedua akun menjadi satu profil bersama atau Couple Account.</p>
+   <p class="l">Skenario ini memungkinkan Galmatics menghadirkan pengalaman social discovery yang memiliki kemiripan dengan aplikasi dating, di mana pengguna dapat menemukan orang baru dan membangun koneksi secara langsung di dalam platform. Namun, hal ini bukan fokus utama Galmatics, melainkan salah satu potensi interaksi yang dapat berkembang secara alami dari konsep dua orang dalam satu identitas. Dengan demikian, Galmatics tidak hanya menjadi tempat untuk membagikan cerita bersama orang yang sudah dikenal, tetapi juga membuka kesempatan untuk menemukan partner baru.</p>
+  </div>
+  <img class="shot sm rv" src="assets/shots/discovery.jpg" width="700" height="1310" alt="Profil rendiaja yang masih sendiri, dengan satu slot foto profil kosong">
+  <p class="cap2 rv">Profil yang masih sendiri. Satu slot foto profil menunggu partner yang tepat.</p>
+ </section>
+
+ 
+
+ <section id="streak">
+  <div class="rv">
+   <p class="eb">Streak</p>
+   <h2>Setiap tempat yang kalian datangi, menjadi pencapaian bersama.</h2>
+   <p class="l">Streak mencatat coffeeshop, bar, restoran, dan tempat makan yang kalian kunjungi berdua. Aturannya sengaja dibuat sederhana: satu tempat masuk streak setelah kalian mengunggah dua foto, yaitu makanan atau minumannya dan tempatnya. Hasilnya adalah peta kecil perjalanan kalian yang terus tumbuh setiap kali kalian keluar bersama.</p>
+  </div>
+  <img class="shot rv" src="assets/shots/streak.jpg" width="1800" height="332" alt="Koleksi Streak: Nako, Mataca, Ruma, Kopina, lalu Lume dan Shiro yang menunggu foto kedua">
+  <ol class="steps">
+   <li class="rv"><i>1</i><b>Datang berdua.</b><span>Coffeeshop baru, bar langganan, atau warung tenda di ujung jalan. Semua tempat bisa masuk streak.</span></li>
+   <li class="rv"><i>2</i><b>Unggah dua foto.</b><span>Satu foto makanan atau minuman dan satu foto tempatnya. Dua foto ini menjadi bukti bahwa kalian benar-benar ada di sana.</span></li>
+   <li class="rv"><i>3</i><b>Streak bertambah.</b><span>Tempat itu masuk ke koleksi kalian lengkap dengan lencana Streak. Tempat yang baru punya satu foto tetap tersimpan, menunggu dilengkapi.</span></li>
+  </ol>
+ </section>
+
+ <section>
+  <div class="rv">
+   <p class="eb">Pelengkap, bukan pesaing</p>
+   <h2>Dibuat untuk dipamerkan.</h2>
+   <p class="l">Galmatics tidak dirancang untuk menggantikan media sosial yang sudah kalian pakai setiap hari. Galmatics melengkapinya. Streak kalian bisa dibagikan sebagai lencana pencapaian dan dipasang di bio akun lain, menjadi tanda kecil yang menceritakan banyak hal: berapa banyak tempat yang sudah kalian jelajahi, dan dengan siapa. Bagikan kartu Streak ke cerita harian, sematkan tautan profil bersama di bio, lalu biarkan teman-teman menemukan tempat-tempat yang kalian sukai.</p>
+  </div>
+  <img class="shot mid rv" src="assets/shots/pamer.jpg" width="1282" height="1098" alt="Lencana Streak di profil media sosial lain, dan kartu Streak 12 tempat berdua">
+  <ol class="steps">
+   <li class="rv"><i>1</i><b>Simpan di Galmatics.</b><span>Semua foto, tempat, dan streak tersimpan rapi di profil bersama kalian.</span></li>
+   <li class="rv"><i>2</i><b>Pamerkan di bio.</b><span>Lencana Streak dan tautan profil bersama dipasang di media sosial yang kalian pakai sekarang.</span></li>
+   <li class="rv"><i>3</i><b>Teman ikut menemukan.</b><span>Orang lain melihat ke mana saja kalian pergi, lalu mencoba tempat yang sama bersama pasangannya.</span></li>
+  </ol>
+ </section>
+
+ <section id="bisnis">
+  <div class="rv">
+   <p class="eb">Untuk tempat-tempat favorit</p>
+   <h2>Streak yang menghidupkan ekosistem di sekitarnya.</h2>
+   <p class="l">Setiap streak adalah kunjungan nyata dari orang nyata, dan dibuktikan dengan foto. Bagi coffeeshop, bar, dan restoran, itu adalah sinyal yang jauh lebih jujur daripada iklan. Di sinilah Galmatics membuka peluang baru, baik untuk tempat maupun untuk para penggunanya, sehingga setiap kunjungan berdua ikut menggerakkan bisnis di sekitarnya.</p>
+  </div>
+  <p class="sub3 rv">Bagi tempat</p>
+  <ul class="why" style="margin-top:16px">
+   <li class="rv"><b>Ditemukan lewat cerita, bukan iklan.</b><span>Tempat muncul di galeri pasangan yang benar-benar datang. Calon pengunjung mengenalnya dari foto makanan dan suasana yang jujur, bukan dari materi promosi.</span></li>
+   <li class="rv"><b>Alasan untuk datang kembali.</b><span>Tempat dapat memberi hadiah untuk pencapaian streak tertentu, misalnya minuman kedua untuk pasangan yang datang untuk kelima kalinya. Kunjungan berubah menjadi kebiasaan.</span></li>
+   <li class="rv"><b>Wawasan yang mudah dipahami.</b><span>Tempat dapat melihat berapa banyak pasangan yang menambahkannya ke streak, menu apa yang paling sering difoto, dan kapan mereka biasanya datang.</span></li>
+  </ul>
+  <p class="sub3 rv">Bagi pengguna</p>
+  <ul class="why" style="margin-top:16px">
+   <li class="rv"><b>Rekomendasi dari pasangan lain.</b><span>Temukan tempat baru dari streak pasangan lain, lengkap dengan foto menu dan suasananya.</span></li>
+   <li class="rv"><b>Hadiah dari tempat favorit.</b><span>Semakin sering kalian kembali, semakin banyak alasan untuk merayakannya di tempat yang sama.</span></li>
+   <li class="rv"><b>Daftar tempat untuk dicoba.</b><span>Simpan tempat yang ingin kalian datangi bersama, lalu coret satu per satu saat streak bertambah.</span></li>
+  </ul>
+ </section>
+
+ <section>
+  <div class="rv">
+   <p class="eb">Postingan bersponsor</p>
+   <h2>Iklan yang tetap terasa seperti galeri.</h2>
+   <p class="l">Coffeeshop, restoran, dan toko roti bisa memasang postingan bersponsor di Beranda. Bentuknya sama seperti postingan biasa, hanya lebih lebar. Tidak ada tombol promosi, latar warna, atau bingkai yang mencolok, jadi foto tetap menjadi yang utama dan Beranda tetap nyaman dilihat. Bagi Galmatics, postingan bersponsor menjadi sumber pendapatan yang tidak mengganggu pengguna.</p>
+  </div>
+  <img class="shot sm rv" src="assets/shots/iklan.jpg" width="700" height="1310" alt="Postingan bersponsor Burger Pojok Teduh yang lebar di Beranda">
+  <ul class="list rv">
+   <li>Lebar, tapi tetap rapi <span>Dua kolom sekaligus, dengan tinggi yang sama seperti postingan biasa</span></li>
+   <li>Selalu ditandai <span>Satu foto profil usaha, satu nama, dan label Bersponsor</span></li>
+   <li>Muncul secukupnya <span>Setelah enam postingan, lalu setiap enam belas, tidak pernah berturut-turut</span></li>
+   <li>Foto tempat, bukan materi promosi <span>Deretan foto tempat yang bisa digeser dan diklik</span></li>
+  </ul>
+ </section>
+
+ <section id="galeri">
+  <div class="rv">
+   <p class="eb">Galeri publik</p>
+   <h2>Media sosial yang terasa seperti galeri.</h2>
+   <p class="l">Di Galmatics tidak ada unggahan yang hanya berisi teks. Setiap unggahan adalah foto, dan setiap foto selalu membawa nama dua orang di baliknya. Tampilannya minimalis, ukurannya tidak mengganggu, dan foto selalu menjadi yang utama, baik di Beranda, di halaman Cari, maupun di setiap postingan.</p>
+  </div>
+  <div class="row5"><figure class="rv"><img src="assets/shots/galeri-0.jpg" width="700" height="1310" alt="Layar Beranda di Galmatics" loading="lazy"><b>Beranda.</b><span>Galeri dari semua pasangan, disusun dua kolom seperti dinding pameran. Setiap foto membawa nama dua orang di baliknya, dengan caption singkat yang tidak mengalahkan gambarnya.</span></figure><figure class="rv"><img src="assets/shots/galeri-1.jpg" width="700" height="1310" alt="Layar Cari di Galmatics" loading="lazy"><b>Cari.</b><span>Menjelajah terasa seperti menyusuri galeri: grid tiga kolom dengan foto tinggi yang bergantian, tanpa ikon apa pun yang menutupi foto.</span></figure><figure class="rv"><img src="assets/shots/galeri-2.jpg" width="700" height="1310" alt="Layar Postingan di Galmatics" loading="lazy"><b>Postingan.</b><span>Foto tampil penuh dengan sudut membulat. Geser untuk melihat foto berikutnya, lalu tinggalkan komentar dari bar yang melayang di bawah.</span></figure><figure class="rv"><img src="assets/shots/galeri-3.jpg" width="700" height="1310" alt="Layar Profil bersama di Galmatics" loading="lazy"><b>Profil bersama.</b><span>Foto latar, dua foto profil, Galeri, Album, dan Streak dalam satu halaman. Semua yang kalian kumpulkan tersusun rapi.</span></figure><figure class="rv"><img src="assets/shots/galeri-4.jpg" width="700" height="1310" alt="Layar Kamera di Galmatics" loading="lazy"><b>Kamera.</b><span>Pilih efek, pilih foto atau video, lalu jepret. Hasilnya langsung terasa seperti foto dari ponsel lama tanpa perlu diedit.</span></figure></div>
+ </section>
+
+ <section>
+  <div class="rv">
+   <p class="eb">Tampilan</p>
+   <h2>Terang atau gelap. Kalian yang pilih.</h2>
+   <p class="l">Galmatics tersedia dalam mode terang dan mode gelap. Mode terang menjaga foto tetap cerah dan bersih di siang hari, sementara mode gelap meredupkan seluruh antarmuka agar lebih nyaman di mata saat malam, tanpa mengubah warna asli foto kalian. Pilih salah satu, atau biarkan Galmatics mengikuti pengaturan perangkat, persis seperti aplikasi yang kalian pakai setiap hari.</p>
+  </div>
+  <div class="rv" style="text-align:center"><div class="seg" role="group" aria-label="Mode tampilan"><button type="button" data-m="t" aria-pressed="true">Terang</button><button type="button" data-m="g" aria-pressed="false">Gelap</button></div></div>
+  <img id="themeImg" class="shot mid rv" style="margin-top:28px" src="assets/shots/tampilan.jpg" data-t="assets/shots/tampilan.jpg" data-g="assets/shots/tampilan-gelap.jpg" width="1294" height="1256" alt="Beranda dan profil Galmatics dalam mode terang">
+  <p class="cap2 rv">Ikuti perangkat: berganti otomatis mengikuti pengaturan ponsel kamu.</p>
+ </section>
+
+ <section>
+  <div class="rv">
+   <p class="eb">Foto sampai ke tepi</p>
+   <h2>Foto yang selalu jadi pusat perhatian.</h2>
+   <p class="l">Di Beranda, Cari, Postingan, dan Kamera, foto ditampilkan hampir menyentuh tepi layar, hanya berjarak 6 piksel dari sisi kiri dan kanan. Pilihan ini sengaja dibuat untuk semua jenis perangkat. Pada ponsel dengan bezel tebal atau layar yang lebih kecil sekalipun, foto tetap terlihat besar, dominan, dan jelas, sehingga pengalaman melihat galeri terasa sama nyamannya di perangkat apa pun.</p>
+  </div>
+  <img class="shot mid rv" src="assets/shots/tepi.jpg" width="1796" height="1240" alt="Beranda Galmatics di ponsel layar penuh dan ponsel bezel tebal">
+  <p class="cap2 rv">Kiri ponsel layar penuh, kanan ponsel bezel tebal. Foto tetap terlihat besar dan jelas.</p>
+  <div class="stats">
+   <div class="rv"><b>6 px</b><span>Jarak foto dari tepi kiri dan kanan layar, di Beranda, Postingan, Profil, dan Kamera.</span></div>
+   <div class="rv"><b>97%</b><span>Lebar layar yang diisi foto pada ponsel berukuran standar, sehingga gambar terasa lapang.</span></div>
+   <div class="rv"><b>Semua layar</b><span>Dirancang agar tetap nyaman di ponsel baru maupun lama, berbezel tipis atau tebal.</span></div>
+  </div>
+ </section>
+
+ <section id="coba" class="try">
+  <div class="tt">
+   <p class="eb rv">Coba sekarang</p>
+   <h2 class="rv">Coba Galmatics.</h2>
+   <p class="l rv">Ponsel di samping ini adalah prototipe Galmatics yang bisa langsung dicoba. Pindah halaman lewat menu bawah, buka postingan, dan mainkan semua fiturnya seperti di aplikasi sungguhan.</p>
+   <ul class="tips">
+    <li class="rv"><b>Beranda.</b> Ketuk foto mana saja untuk membuka postingannya, lalu geser untuk melihat foto berikutnya.</li>
+    <li class="rv"><b>Cari.</b> Ketuk ikon kaca pembesar di menu bawah untuk menjelajah galeri.</li>
+    <li class="rv"><b>Profil.</b> Tukar posisi foto profil, buka bio, masuk mode edit, ganti warna latar, dan lompat ke Streak.</li>
+    <li class="rv"><b>Kamera.</b> Ketuk tombol tambah di menu bawah, lalu coba lima efek ponsel lama.</li>
+   </ul>
+  </div>
+  <div class="dev rv">
+   <div class="frm">
+    <i class="sb s1"></i><i class="sb s2"></i><i class="sb s3"></i><i class="sb s4"></i>
+    <div class="scr" id="scr">
+     <button type="button" class="poster" id="poster" aria-label="Nyalakan prototipe Galmatics">
+      <span class="pic"><svg viewBox="0 0 100 100" aria-hidden="true" class="nic"><defs>
+<filter id="ig2b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.8"/></filter>
+<filter id="ig2s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<clipPath id="ig2c"><circle cx="59" cy="41" r="22.5"/></clipPath>
+<radialGradient id="ig2f" cx="68%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient>
+<linearGradient id="ig2r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#cfd0d6"/></linearGradient>
+<linearGradient id="ig2k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs>
+<circle cx="41" cy="59" r="22.5" fill="url(#ig2k)"/>
+<circle cx="60.5" cy="44" r="22.5" fill="#000" opacity=".16" filter="url(#ig2s)"/>
+<g clip-path="url(#ig2c)">
+<rect x="30" y="12" width="60" height="60" fill="#fff"/>
+<circle cx="41" cy="59" r="22.5" fill="#050505" filter="url(#ig2b)"/>
+<circle cx="41" cy="59" r="23.5" fill="none" stroke="#a0581f" stroke-width="2.2" opacity=".35" filter="url(#ig2b)"/>
+<circle cx="59" cy="41" r="22.5" fill="url(#ig2f)"/>
+<ellipse cx="64" cy="29" rx="13" ry="7" fill="#fff" opacity=".55" filter="url(#ig2s)"/>
+</g>
+<circle cx="59" cy="41" r="22.1" fill="none" stroke="url(#ig2r)" stroke-width=".9"/>
+<circle cx="59" cy="41" r="21.2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".5"/>
+</svg></span>
+      <b>Galmatics</b>
+      <span>Ketuk untuk mulai mencoba</span>
+     </button>
+     <span class="isl" aria-hidden="true"></span>
+    </div>
+   </div>
+   <button type="button" class="off" id="off" hidden>Tutup prototipe</button>
+  </div>
+ </section>
+
+
+ <div class="end2">
+  <div class="icon rv"><svg viewBox="0 0 100 100" aria-hidden="true" class="nic"><defs>
+<filter id="ig3b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.8"/></filter>
+<filter id="ig3s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<clipPath id="ig3c"><circle cx="59" cy="41" r="22.5"/></clipPath>
+<radialGradient id="ig3f" cx="68%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient>
+<linearGradient id="ig3r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#cfd0d6"/></linearGradient>
+<linearGradient id="ig3k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs>
+<circle cx="41" cy="59" r="22.5" fill="url(#ig3k)"/>
+<circle cx="60.5" cy="44" r="22.5" fill="#000" opacity=".16" filter="url(#ig3s)"/>
+<g clip-path="url(#ig3c)">
+<rect x="30" y="12" width="60" height="60" fill="#fff"/>
+<circle cx="41" cy="59" r="22.5" fill="#050505" filter="url(#ig3b)"/>
+<circle cx="41" cy="59" r="23.5" fill="none" stroke="#a0581f" stroke-width="2.2" opacity=".35" filter="url(#ig3b)"/>
+<circle cx="59" cy="41" r="22.5" fill="url(#ig3f)"/>
+<ellipse cx="64" cy="29" rx="13" ry="7" fill="#fff" opacity=".55" filter="url(#ig3s)"/>
+</g>
+<circle cx="59" cy="41" r="22.1" fill="none" stroke="url(#ig3r)" stroke-width=".9"/>
+<circle cx="59" cy="41" r="21.2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".5"/>
+</svg></div>
+  <h2 class="rv">Mulai galeri kalian. Berdua.</h2>
+  <div class="rv"><a class="cta" href="#coba">Coba Galmatics <span aria-hidden="true">›</span></a></div>
+ </div>
 </main>
-</div>
-</div>
-<script src="js/sections.js"></script>
-<script src="js/runtime.js"></script>
-<script src="js/app.js"></script>
-<script>DC.start(Component, document.getElementById('stage'), 2560);</script>
+<footer class="af"><div class="af-in">
+ <p class="af-note">Tampilan aplikasi di halaman ini adalah prototipe, dan bisa berubah saat aplikasi dikembangkan. Galmatics App, G/Cam, dan G/Quote dirancang khusus untuk perangkat Apple.</p>
+ <p class="af-path"><a href="../">Galmatics</a><span>›</span>Galmatics App</p>
+ <div class="af-row"><span>Galmatics · Proposal gambaran konsep bisnis untuk Prestige, disusun oleh Nastopic Norpathius, 2026.</span></div>
+</div></footer>
+<script>
+(function () {
+  var ba = document.getElementById('ba'), r = ba && ba.querySelector('input');
+  if (r) r.addEventListener('input', function () { ba.style.setProperty('--x', r.value + '%'); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  var po = document.getElementById('poster'), scr = document.getElementById('scr');
+  po.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'coba.html'; f.title = 'Prototipe Galmatics';
+    scr.insertBefore(f, scr.firstChild); setTimeout(function () { po.hidden = true; }, 250);
+    off.hidden = false;
+  });
+  var off = document.getElementById('off');
+  off.addEventListener('click', function () {
+    var f = scr.querySelector('iframe'); if (f) f.remove();
+    po.hidden = false; off.hidden = true;
+  });
+})();
+
+(function(){
+  var seg=document.querySelectorAll('.seg button'), im=document.getElementById('themeImg');
+  seg.forEach(function(b){ b.addEventListener('click', function(){ seg.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+    im.src = im.dataset[b.dataset.m]; im.alt = 'Beranda dan profil Galmatics dalam mode ' + (b.dataset.m==='g'?'gelap':'terang'); }); });
+  var g=new Image(); g.src=im.dataset.g;
+  function stop(f){ var v=f.querySelector('video'); v.pause(); v.controls=false; try{ v.currentTime=0; }catch(e){} v.load(); f.classList.remove('playing'); }
+  document.querySelectorAll('.vid').forEach(function(f){ var v=f.querySelector('video');
+    f.addEventListener('click', function(e){
+      if (e.target.closest('.x')) { e.stopPropagation(); stop(f); return; }
+      if (f.classList.contains('playing')) return;          // while open, the video's own controls handle play, pause and sound
+      document.querySelectorAll('.vid.playing').forEach(stop);
+      f.classList.add('playing'); v.controls=true; v.play();
+    });
+  });
+})();
+</script>
 </body>
 </html>

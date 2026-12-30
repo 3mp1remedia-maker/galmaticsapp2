@@ -7,15 +7,15 @@ window.GX_SECTIONS = [
   "sections/05-sorotan.html",
   "sections/06-profil-bersama.html",
   "sections/07-kustomisasi.html",
-  "sections/08-galmatics-pro.html",
   "sections/09-streak.html",
   "sections/10-dipamerkan.html",
   "sections/11-bisnis.html",
-  "sections/12-galeri.html",
-  "sections/13-tampilan.html",
-  "sections/14-tepi-layar.html",
-  "sections/15-coba.html",
-  "sections/16-penutup.html"
+  "sections/12-postingan-bersponsor.html",
+  "sections/13-galeri.html",
+  "sections/14-tampilan.html",
+  "sections/15-tepi-layar.html",
+  "sections/16-coba.html",
+  "sections/17-penutup.html"
 ];
 // versi HP (layar di bawah 900px)
 window.GX_SECTIONS_MOBILE = [
@@ -27,13 +27,13 @@ window.GX_SECTIONS_MOBILE = [
   "sections-m/05-sorotan.html",
   "sections-m/06-profil-bersama.html",
   "sections-m/07-kustomisasi.html",
-  "sections-m/08-galmatics-pro.html",
   "sections-m/09-streak.html",
   "sections-m/10-dipamerkan.html",
   "sections-m/11-bisnis.html",
-  "sections-m/12-galeri.html",
-  "sections-m/13-tampilan.html",
-  "sections-m/14-tepi-layar.html",
-  "sections-m/15-coba.html",
-  "sections-m/16-penutup.html"
+  "sections-m/12-postingan-bersponsor.html",
+  "sections-m/13-galeri.html",
+  "sections-m/14-tampilan.html",
+  "sections-m/15-tepi-layar.html",
+  "sections-m/16-coba.html",
+  "sections-m/17-penutup.html"
 ];

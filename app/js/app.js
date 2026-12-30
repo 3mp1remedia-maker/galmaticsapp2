@@ -1,6 +1,6 @@
 const FILTERS = ["sepia(0.3) saturate(1.2) contrast(1.08) brightness(0.96) blur(0.7px)", "sepia(0.12) contrast(1.05) saturate(1.05) blur(0.9px)", "contrast(1.1) saturate(0.9) brightness(1.03) blur(1.1px)", "saturate(1.08) contrast(1.02) brightness(1.03) blur(0.7px)", "grayscale(0.6) contrast(1.1) blur(1.2px)"], LRK = [4.5, 3.2, 3.8, 2.6, 4.5], LRF = [0, 0, 0, 0, 0], LRG = [0.22, 0.28, 0.32, 0.24, 0.34], PCOLS = ["#FDE8EF", "#FFE8D9", "#FFF5D1", "#E2F4E8", "#E2EEFB", "#EDE6FA", "#FFFFFF"];
 const PROF = ['ph_', 'pa_', 'pb_', 'gr_', 'trR_', 'dk2_', 'so_', 'cx1_', 'cx2_', 'cx3_', 'cx4_', 'cx5_', 'cx6_', 'pro1_', 'pro2_'], POSTS = ['gp_', 'trP_'], CAMS = ['gc_', 'trC_'];
-const ALLNS = ['pro1_', 'pro2_', 'cx1_', 'cx2_', 'cx3_', 'cx4_', 'cx5_', 'cx6_', 'so_', 'dk1_', 'dk2_', 'eg1_', 'eg2_', 'bh_', 'sh_', 'ph_', 'pa_', 'pb_', 'ga_', 'gs_', 'gp_', 'gr_', 'gc_', 'trB_', 'trS_', 'trP_', 'trR_', 'trC_'];
+const ALLNS = ['pro1_', 'pro2_', 'cx1_', 'cx2_', 'cx3_', 'cx4_', 'cx5_', 'cx6_', 'so_', 'dk1_', 'dk2_', 'eg1_', 'eg2_', 'bh_', 'sh_', 'ph_', 'pa_', 'pb_', 'ga_', 'gs_', 'gp_', 'gr_', 'gc_', 'trB_', 'trS_', 'trP_', 'trR_', 'trC_', 'ad_'];
 const TRS = ['MainFoto', 'Search', 'Post', 'Profile', 'Camera'];
 class Component extends DCLogic {
   constructor(p) {
@@ -11,6 +11,56 @@ class Component extends DCLogic {
     POSTS.forEach((n) => { s[n + 'slide'] = 0; });
     CAMS.forEach((n) => { s[n + 'sel'] = 0; s[n + 'video'] = false; });
     this.state = s;
+    if (typeof window !== 'undefined' && !window.__gxTs) {
+      window.__gxTs = 1;
+      // search screen: the search bar slides away when scrolling down and returns when scrolling up
+      document.addEventListener('scroll', (e) => {
+        const m = e.target; if (!m || !m.classList || !m.classList.contains('gx-smain')) return;
+        const hd = m.parentElement && m.parentElement.querySelector('.gx-shd'); if (!hd) return;
+        const y = m.scrollTop, last = +(m.dataset.y || 0); m.dataset.y = y;
+        if (y > 60 && y > last + 2) hd.style.transform = 'translateY(-100%)';
+        else if (y < last - 2 || y <= 60) hd.style.transform = '';
+      }, true);
+      const STEP = 23, OFF = 6;
+      const btns = (st) => Array.prototype.slice.call(st.querySelectorAll('.gx-tsb'));
+      const center = (st, smooth) => {
+        const i = btns(st).findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+        if (i < 0) return;
+        const x = i * STEP + OFF;
+        if (smooth && st.scrollTo) st.scrollTo({ left: x, behavior: 'smooth' }); else st.scrollLeft = x;
+      };
+      setInterval(() => {
+        document.querySelectorAll('.gx-ts:not([data-c])').forEach((st) => { if (st.clientWidth > 0) { center(st, false); st.setAttribute('data-c', '1'); } });
+      }, 350);
+      let drag = null, dragged = false;
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        const st = e.target.closest && e.target.closest('.gx-ts'); if (!st) return;
+        drag = { st, x: e.clientX, l: st.scrollLeft, moved: false };
+      }, true);
+      window.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const z = drag.st.getBoundingClientRect().width / (drag.st.offsetWidth || 1) || 1;
+        const dx = (e.clientX - drag.x) / z;
+        if (Math.abs(dx) > 4) drag.moved = true;
+        if (drag.moved) { drag.st.scrollLeft = drag.l - dx; e.preventDefault(); }
+      }, true);
+      window.addEventListener('pointerup', () => { if (drag) { dragged = drag.moved; drag = null; setTimeout(() => { dragged = false; }, 0); } }, true);
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest('.gx-tsb'); if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        if (dragged) { dragged = false; return; }
+        const st = b.closest('.gx-ts'), post = b.closest('.gx-post');
+        const big = post && post.querySelector('.gx-tbig');
+        if (big) { const src = b.getAttribute('data-full'); if (big.getAttribute('src') !== src) big.setAttribute('src', src); }
+        btns(st).forEach((x) => {
+          const on = x === b;
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          x.style.width = on ? '26px' : '21px'; x.style.margin = on ? '0 6px' : '0';
+        });
+        center(st, true);
+      }, true);
+    }
   }
   scrollHl(i) {
     const el = this._hl; if (!el) return;
